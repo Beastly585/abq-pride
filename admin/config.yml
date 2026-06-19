@@ -1,0 +1,136 @@
+backend:
+  name: github
+  repo: YOUR_GITHUB_USERNAME/YOUR_REPO_NAME
+  branch: main
+
+media_folder: img
+public_folder: img
+
+collections:
+  - name: event
+    label: "PrideFest Event"
+    files:
+      - name: event
+        label: "Event Details"
+        file: data/event.json
+        fields:
+          - { label: Year, name: year, widget: number }
+          - { label: Theme, name: theme, widget: string }
+          - { label: Date (display), name: date_display, widget: string, hint: "e.g. June 13, 2026" }
+          - { label: Parade Start Time, name: parade_time, widget: string, hint: "e.g. 10:00 AM" }
+          - { label: Festival Open Time, name: fest_open, widget: string, hint: "e.g. 1:30 PM" }
+          - { label: Festival Close Time, name: fest_close, widget: string, hint: "e.g. 8:30 PM" }
+          - { label: Festival Location, name: location, widget: string }
+          - { label: Festival Address, name: address, widget: string }
+          - { label: Ticket URL, name: ticket_url, widget: string }
+          - { label: Theme Quote, name: theme_quote, widget: string }
+          - { label: Parade Start Intersection, name: parade_start, widget: string }
+          - { label: Parade End Intersection, name: parade_end, widget: string }
+
+  - name: performers
+    label: "Performers & Headliners"
+    files:
+      - name: performers
+        label: Performers
+        file: data/performers.json
+        fields:
+          - label: Host
+            name: host
+            widget: string
+          - label: Performers
+            name: performers
+            widget: list
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Note, name: note, widget: string, hint: "e.g. RuPaul's Drag Race" }
+              - label: Headliner
+                name: headliner
+                widget: boolean
+                default: false
+
+  - name: news
+    label: "News & Announcements"
+    folder: data/news
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime, format: "YYYY-MM-DD" }
+      - label: Tag
+        name: tag
+        widget: select
+        options: [PrideFest, Titleholders, Organization, Community, Announcement]
+      - { label: Summary, name: summary, widget: text, hint: "1-2 sentences shown on homepage" }
+      - { label: Body, name: body, widget: markdown }
+      - label: Featured
+        name: featured
+        widget: boolean
+        default: false
+        hint: "Show in homepage news strip"
+
+  - name: titleholders
+    label: Titleholders
+    files:
+      - name: titleholders
+        label: Titleholders
+        file: data/titleholders.json
+        fields:
+          - label: Current Titleholders
+            name: current
+            widget: list
+            fields:
+              - { label: Title, name: title, widget: string, hint: "e.g. Mr. New Mexico Pride 2026" }
+              - { label: Name, name: name, widget: string }
+              - { label: Year, name: year, widget: number }
+              - label: Photo
+                name: photo
+                widget: image
+                required: false
+              - { label: Bio, name: bio, widget: text, required: false }
+          - label: Past Titleholders
+            name: archive
+            widget: list
+            fields:
+              - { label: Year, name: year, widget: number }
+              - { label: Mr., name: mr, widget: string, required: false }
+              - { label: Miss, name: miss, widget: string, required: false }
+              - { label: Mx., name: mx, widget: string, required: false }
+
+  - name: board
+    label: "Board of Directors"
+    files:
+      - name: board
+        label: Board Members
+        file: data/board.json
+        fields:
+          - label: Members
+            name: members
+            widget: list
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Role, name: role, widget: string }
+              - label: Photo
+                name: photo
+                widget: image
+                required: false
+
+  - name: sponsors
+    label: Sponsors
+    files:
+      - name: sponsors
+        label: Sponsors
+        file: data/sponsors.json
+        fields:
+          - label: Sponsors
+            name: sponsors
+            widget: list
+            fields:
+              - { label: Name, name: name, widget: string }
+              - label: Logo
+                name: logo
+                widget: image
+              - { label: URL, name: url, widget: string }
+              - label: Tier
+                name: tier
+                widget: select
+                options: [Presenting, Gold, Silver, Bronze, Community]

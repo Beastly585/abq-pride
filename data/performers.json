@@ -1,0 +1,12 @@
+{
+  "host": "Vanessa Patricks",
+  "performers": [
+    { "name": "Ada Vox", "note": "American Idol & The Voice", "headliner": true },
+    { "name": "Shannel", "note": "RuPaul's Drag Race & All Stars", "headliner": true },
+    { "name": "Eureka", "note": "RuPaul's Drag Race & All Stars", "headliner": true },
+    { "name": "Spacee Kadett", "note": "National Entertainer of the Year", "headliner": false },
+    { "name": "Spikey Van Dykey", "note": "Drag King & DJ", "headliner": false },
+    { "name": "Dyna Divine", "note": "Showgirl", "headliner": false },
+    { "name": "Jason Mimosa", "note": "Drag King", "headliner": false }
+  ]
+}

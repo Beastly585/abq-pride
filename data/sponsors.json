@@ -1,0 +1,76 @@
+{
+  "sponsors": [
+    {
+      "name": "Technical Staff Sound",
+      "logo": "https://www.abqpride.com/wp-content/uploads/2024/06/1-TS-Sound-1024x1024.png",
+      "url": "",
+      "tier": "Gold"
+    },
+    {
+      "name": "Flawless Results",
+      "logo": "https://www.abqpride.com/wp-content/uploads/2024/06/01_Png_no_background_file1-1024x768.png",
+      "url": "https://flawlessresults.com",
+      "tier": "Gold"
+    },
+    {
+      "name": "Effex Nightclub",
+      "logo": "https://www.abqpride.com/wp-content/uploads/2024/06/428d719eca4e56b08af7c2628984438a.wix_mp-1024x183.png",
+      "url": "https://www.effexabq.com",
+      "tier": "Gold"
+    },
+    {
+      "name": "Bryce Risley Photography",
+      "logo": "https://www.abqpride.com/wp-content/uploads/2024/06/Bryce-Risley-1024x349.png",
+      "url": "https://www.brycerisleyphotography.com",
+      "tier": "Silver"
+    },
+    {
+      "name": "Premier Distributing",
+      "logo": "https://www.abqpride.com/wp-content/uploads/2024/06/BUD-LIGHT_CMYK_Stacked_Logo_Blue-1024x576.png",
+      "url": "",
+      "tier": "Presenting"
+    },
+    {
+      "name": "Network Chiropractic of Albuquerque",
+      "logo": "https://www.abqpride.com/wp-content/uploads/2024/06/CHIRO-1024x327.png",
+      "url": "https://www.networkchiropracticofalbuquerque.com",
+      "tier": "Silver"
+    },
+    {
+      "name": "Xfinity",
+      "logo": "https://www.abqpride.com/wp-content/uploads/2024/06/corporate_Creative_xfinity_Logo-1024x576.png",
+      "url": "https://www.xfinity.com",
+      "tier": "Presenting"
+    },
+    {
+      "name": "Cumulus Media",
+      "logo": "https://www.abqpride.com/wp-content/uploads/2024/06/cumulus-logo-white-full-1024x296.png",
+      "url": "https://www.cumulusmedia.com",
+      "tier": "Gold"
+    },
+    {
+      "name": "Bernalillo County",
+      "logo": "https://www.abqpride.com/wp-content/uploads/2024/06/d3-logo-2022-1024x613.png",
+      "url": "https://www.bernco.gov",
+      "tier": "Presenting"
+    },
+    {
+      "name": "Ameriprise Financial",
+      "logo": "https://www.abqpride.com/wp-content/uploads/2024/06/Ethos_Logo_Ameriprise_Lockup_RGB_Colorregular-1024x468.png",
+      "url": "https://www.ameriprise.com",
+      "tier": "Silver"
+    },
+    {
+      "name": "HP",
+      "logo": "https://www.abqpride.com/wp-content/uploads/2024/06/HP-1017x1024.png",
+      "url": "https://www.hp.com",
+      "tier": "Gold"
+    },
+    {
+      "name": "Presbyterian Healthcare",
+      "logo": "https://www.abqpride.com/wp-content/uploads/2024/06/image002.png",
+      "url": "https://www.phs.org",
+      "tier": "Presenting"
+    }
+  ]
+}

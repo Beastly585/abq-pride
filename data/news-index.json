@@ -1,0 +1,42 @@
+[
+  {
+    "title": "PrideFest 2026 Headliners Announced",
+    "date": "2026-05-21",
+    "tag": "PrideFest",
+    "summary": "Ada Vox, Shannel, and Eureka headline our 50th anniversary celebration at Civic Plaza on June 13.",
+    "featured": true,
+    "slug": "2026-05-21-headliners-announced"
+  },
+  {
+    "title": "Congratulations to Our 2026 New Mexico Pride Titleholders",
+    "date": "2026-03-01",
+    "tag": "Titleholders",
+    "summary": "Welcome our 2026 titleholders and thank you to stepping-down Mr. NM Pride 2025 Cairo Jones Steel and Mx. NM Pride 2025 JimmyLee Lucero.",
+    "featured": true,
+    "slug": "2026-03-01-2026-titleholders"
+  },
+  {
+    "title": "May Board Meeting \u2014 May 17, 2026",
+    "date": "2026-05-01",
+    "tag": "Organization",
+    "summary": "Join us May 17th for our monthly general meeting at UNM Truman Health Services, 801 Encino Place NE, Suite C-1.",
+    "featured": false,
+    "slug": "2026-05-01-may-board-meeting"
+  },
+  {
+    "title": "Volunteer Registration Now Open for PrideFest 2026",
+    "date": "2026-04-10",
+    "tag": "Announcement",
+    "summary": "Sign up to volunteer at PrideFest 2026. We need help with setup, info booths, accessibility support, and more.",
+    "featured": false,
+    "slug": "2026-04-10-volunteer-registration-open"
+  },
+  {
+    "title": "From the Desk of the President",
+    "date": "2022-04-11",
+    "tag": "Organization",
+    "summary": "A message from President Raymond Sierra Lopez on community, solidarity, and Pride.",
+    "featured": false,
+    "slug": "2022-04-11-from-the-desk-of-the-president"
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "members": [
+    { "name": "Raymond Sierra Lopez", "role": "President", "photo": "" },
+    { "name": "Robert Sierra Lopez", "role": "Vice President of Operations", "photo": "" },
+    { "name": "Danielle Medina", "role": "Vice President of Marketing and Public Relations", "photo": "" },
+    { "name": "Tami Whitlow", "role": "Secretary", "photo": "" },
+    { "name": "Matthew Maturino", "role": "Treasurer", "photo": "" },
+    { "name": "Andrew Salazar", "role": "Director", "photo": "" },
+    { "name": "Tim Osborn", "role": "Director", "photo": "" },
+    { "name": "Elizabeth Hewit", "role": "Director", "photo": "" },
+    { "name": "Jeffrey Olson", "role": "Director", "photo": "" },
+    { "name": "Jonathon Juarez", "role": "Director", "photo": "" },
+    { "name": "Savannah Martinez", "role": "Director", "photo": "" },
+    { "name": "Damian Dominguez", "role": "Director", "photo": "" },
+    { "name": "Aurora Garcia", "role": "Director", "photo": "" },
+    { "name": "Michael Benavidez", "role": "Director", "photo": "" }
+  ]
+}

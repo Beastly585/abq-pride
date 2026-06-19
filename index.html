@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Albuquerque Pride | PrideFest — Civic Plaza</title>
+<meta name="description" content="Albuquerque PrideFest. Celebrating 50 years of LGBTQ+ community, visibility, and unity. Civic Plaza, Albuquerque.">
+<meta property="og:title" content="Albuquerque Pride | PrideFest">
+<meta property="og:description" content="New Mexico's LGBTQ+ pride celebration. Civic Plaza, Albuquerque.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="./img/og-image.jpg">
+<link rel="icon" type="image/png" href="./img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --plum:       #2A1050;
+  --plum-mid:   #381660;
+  --plum-light: #4A2280;
+  --teal:       #00B5A5;
+  --teal-dark:  #008F82;
+  --teal-glow:  rgba(0,181,165,0.15);
+  --gold:       #F0A020;
+  --magenta:    #D4177A;
+  --white:      #FAF8FF;
+  --off-white:  #F2EFF8;
+  --muted:      #9B8EC0;
+  --light-rule: rgba(255,255,255,0.1);
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--plum); font-size: 16px; line-height: 1.6; }
+
+/* PAGE ROUTER */
+.page { display: none; }
+.page.active { display: block; }
+
+/* PRIDE TEXT */
+@keyframes prideShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.pride-text {
+  background: linear-gradient(135deg, #FF6B6B 0%, #FF9A3C 15%, #F0C040 30%, #00C49A 45%, #00B5A5 55%, #7B4FD4 70%, #D4177A 85%, #FF6B6B 100%);
+  background-size: 300% 300%;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  animation: prideShift 6s ease infinite;
+}
+.pride-text-gentle {
+  background: linear-gradient(135deg, var(--teal) 0%, #7B4FD4 40%, var(--magenta) 70%, var(--teal) 100%);
+  background-size: 300% 300%;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  animation: prideShift 8s ease infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+  .pride-text, .pride-text-gentle { background: none; -webkit-text-fill-color: var(--teal); }
+}
+
+/* NEWS TICKER */
+.news-ticker {
+  background: var(--plum-mid);
+  border-bottom: 1px solid var(--light-rule);
+  padding: 0;
+  overflow: hidden;
+  height: 36px;
+  display: flex;
+  align-items: center;
+}
+.news-ticker-label {
+  background: var(--teal);
+  color: var(--plum);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0 1rem;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.news-ticker-track {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  height: 100%;
+}
+.news-ticker-inner {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  white-space: nowrap;
+  animation: tickerScroll 40s linear infinite;
+}
+.news-ticker-inner:hover { animation-play-state: paused; }
+@keyframes tickerScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.news-ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 2.5rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.75);
+  cursor: pointer;
+  transition: color 0.15s;
+  text-decoration: none;
+}
+.news-ticker-item:hover { color: var(--white); }
+.news-ticker-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+
+/* UTIL BAR */
+.util-bar { background: var(--teal); padding: 0.45rem 1.5rem; }
+.util-bar-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+.util-bar span { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--plum); }
+.util-bar a { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--plum); text-decoration: none; padding: 0.15rem 0.6rem; border: 1.5px solid var(--plum); border-radius: 2px; transition: background 0.15s; }
+.util-bar a:hover { background: rgba(30,10,60,0.12); }
+#util-date { /* populated by JS */ }
+
+/* NAV */
+nav { background: var(--plum); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--light-rule); }
+.nav-inner { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; height: 68px; display: flex; align-items: center; justify-content: space-between; }
+.nav-logo { display: flex; flex-direction: column; text-decoration: none; line-height: 1; cursor: pointer; background: none; border: none; text-align: left; }
+.nav-logo-main { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 1.2rem; color: var(--white); }
+.nav-logo-sub { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); margin-top: 0.1rem; }
+.nav-links { display: flex; gap: 0.25rem; list-style: none; align-items: center; }
+.nav-links a, .nav-links button { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.6); text-decoration: none; background: none; border: none; cursor: pointer; padding: 0.4rem 0.85rem; border-radius: 2px; transition: color 0.15s, background 0.15s; font-family: 'Inter', sans-serif; }
+.nav-links a:hover, .nav-links button:hover { color: var(--white); background: var(--light-rule); }
+.nav-links .nav-active { color: var(--teal); }
+.nav-donate { background: var(--magenta) !important; color: var(--white) !important; padding: 0.4rem 1rem !important; }
+.nav-donate:hover { background: #b81268 !important; }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+.hamburger span { display: block; width: 24px; height: 2px; background: var(--white); }
+
+/* BUTTONS */
+.btn-primary { background: var(--teal); color: var(--plum); font-weight: 700; font-size: 0.88rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.85rem 2rem; border: none; border-radius: 2px; cursor: pointer; text-decoration: none; display: inline-block; transition: background 0.15s; font-family: 'Inter', sans-serif; }
+.btn-primary:hover { background: #00CDB8; }
+.btn-secondary { background: transparent; color: rgba(255,255,255,0.75); font-weight: 600; font-size: 0.88rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.83rem 1.75rem; border: 1.5px solid rgba(255,255,255,0.2); border-radius: 2px; cursor: pointer; text-decoration: none; display: inline-block; transition: border-color 0.15s, color 0.15s; font-family: 'Inter', sans-serif; }
+.btn-secondary:hover { border-color: rgba(255,255,255,0.6); color: var(--white); }
+.btn-magenta { background: var(--magenta); color: var(--white); font-weight: 700; font-size: 0.88rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.85rem 2rem; border: none; border-radius: 2px; cursor: pointer; text-decoration: none; display: inline-block; transition: background 0.15s; font-family: 'Inter', sans-serif; }
+.btn-magenta:hover { background: #b81268; }
+.btn-outline-light { background: transparent; color: var(--plum); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.75rem 1.5rem; border: 2px solid var(--plum); border-radius: 2px; cursor: pointer; text-decoration: none; display: inline-block; transition: background 0.15s; font-family: 'Inter', sans-serif; }
+.btn-outline-light:hover { background: rgba(42,16,80,0.08); }
+
+/* HERO */
+.hero { background: var(--plum); position: relative; min-height: 88vh; display: flex; align-items: center; overflow: hidden; padding: 5rem 1.5rem; }
+.hero-bg-img { position: absolute; inset: 0; background-image: url('./img/hero-bg.jpg'); background-size: cover; background-position: center; opacity: 0.18; z-index: 0; }
+.hero-zia { position: absolute; right: -80px; top: 50%; transform: translateY(-50%); width: 700px; height: 700px; opacity: 0.05; pointer-events: none; z-index: 1; }
+.hero::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 40%; background: linear-gradient(to top, rgba(0,181,165,0.07), transparent); pointer-events: none; z-index: 1; }
+.hero-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 380px; gap: 4rem; align-items: center; width: 100%; }
+.hero-eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--teal); margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.75rem; }
+.hero-eyebrow::before { content: ''; display: block; width: 32px; height: 2px; background: var(--teal); }
+.hero h1 { font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(3rem, 7vw, 5.5rem); line-height: 0.95; color: var(--white); margin-bottom: 1.5rem; letter-spacing: -0.02em; }
+.hero h1 em { font-style: italic; display: block; }
+.hero-theme { font-size: 0.88rem; font-weight: 500; color: rgba(255,255,255,0.45); font-style: italic; margin-bottom: 2.5rem; line-height: 1.5; max-width: 480px; }
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.hero-card { background: rgba(255,255,255,0.06); border: 1px solid var(--light-rule); border-top: 3px solid var(--teal); padding: 2rem; display: flex; flex-direction: column; gap: 1.5rem; }
+.hero-card-row { display: flex; flex-direction: column; gap: 0.2rem; }
+.hero-card-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); }
+.hero-card-value { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.3rem; color: var(--white); line-height: 1.2; }
+.hero-card-sub { font-size: 0.82rem; color: var(--muted); margin-top: 0.15rem; }
+.hero-card-divider { height: 1px; background: var(--light-rule); }
+.tickets-btn { background: var(--magenta); color: var(--white); font-weight: 700; font-size: 0.88rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.85rem 1.5rem; border: none; border-radius: 2px; text-decoration: none; text-align: center; display: block; transition: background 0.15s; font-family: 'Inter', sans-serif; }
+.tickets-btn:hover { background: #b81268; }
+
+/* SECTIONS */
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.section-eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.6rem; }
+.section-eyebrow.dark { color: var(--teal-dark); }
+.section-heading { font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(2rem, 4vw, 3rem); color: var(--white); line-height: 1.05; margin-bottom: 0.75rem; }
+.section-heading.on-light { color: var(--plum); }
+.section-lead { font-size: 1rem; color: var(--muted); max-width: 580px; margin-bottom: 3rem; line-height: 1.7; }
+.section-lead.on-light { color: #6B5E84; }
+
+/* LATEST NEWS BAND (between hero and tiles) */
+.news-band { background: var(--off-white); padding: 3rem 1.5rem; border-bottom: 1px solid #E0DBF0; }
+.news-band-inner { max-width: 1100px; margin: 0 auto; }
+.news-band-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 1.5rem; }
+.news-band-header h2 { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 1.5rem; color: var(--plum); }
+.news-band-header button { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal-dark); background: none; border: none; cursor: pointer; font-family: 'Inter', sans-serif; }
+.news-band-header button:hover { color: var(--teal); }
+.news-band-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1.5rem; }
+.news-band-primary { background: var(--plum); padding: 2rem; display: flex; flex-direction: column; gap: 0.75rem; cursor: pointer; transition: background 0.15s; }
+.news-band-primary:hover { background: var(--plum-mid); }
+.news-band-primary .tag { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal); }
+.news-band-primary h3 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.3rem; color: var(--white); line-height: 1.25; }
+.news-band-primary p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; flex: 1; }
+.news-band-primary .date { font-size: 0.72rem; color: rgba(255,255,255,0.3); }
+.news-band-secondary { background: var(--white); border-top: 3px solid var(--teal); padding: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; cursor: pointer; transition: box-shadow 0.15s; }
+.news-band-secondary:hover { box-shadow: 0 3px 16px rgba(42,16,80,0.1); }
+.news-band-secondary .tag { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--teal-dark); }
+.news-band-secondary h3 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 0.95rem; color: var(--plum); line-height: 1.3; flex: 1; }
+.news-band-secondary .date { font-size: 0.7rem; color: var(--muted); }
+
+/* ACTION TILES */
+.action-tiles { background: var(--plum-mid); padding: 4rem 1.5rem; }
+.action-tiles-inner { max-width: 1100px; margin: 0 auto; }
+.action-tiles-heading { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--teal); margin-bottom: 1.75rem; text-align: center; }
+.tiles-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--light-rule); }
+.tile { background: var(--plum-mid); padding: 2rem 1.75rem; display: flex; flex-direction: column; gap: 0.75rem; transition: background 0.15s; cursor: pointer; border: none; text-align: left; font-family: 'Inter', sans-serif; }
+.tile:hover { background: var(--plum-light); }
+.tile-icon { font-size: 1.5rem; display: block; }
+.tile h3 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.15rem; color: var(--white); line-height: 1.2; }
+.tile p { font-size: 0.85rem; color: var(--muted); line-height: 1.55; flex: 1; }
+.tile-cta { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); margin-top: 0.5rem; }
+
+/* HEADLINERS */
+.headliners { background: var(--plum); padding: 5rem 1.5rem; }
+.headliners-host { background: var(--teal-glow); border: 1px solid rgba(0,181,165,0.25); border-left: 3px solid var(--teal); padding: 1.25rem 1.5rem; margin-bottom: 2rem; display: inline-flex; align-items: center; gap: 1rem; }
+.headliners-host span:first-child { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); }
+.headliners-host span:last-child { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.1rem; color: var(--white); }
+.performers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1px; background: var(--light-rule); }
+.performer-card { background: var(--plum); padding: 1.5rem; transition: background 0.15s; }
+.performer-card:hover { background: var(--plum-mid); }
+.performer-name { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.05rem; color: var(--white); margin-bottom: 0.3rem; }
+.performer-note { font-size: 0.78rem; color: var(--muted); }
+.performer-card.headliner { border-left: 2px solid var(--magenta); }
+
+/* PHOTO GRID */
+.photo-section { background: var(--off-white); padding: 5rem 1.5rem; }
+.photo-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 280px 280px; gap: 6px; margin-top: 2rem; }
+.photo-slot { background: var(--plum-mid); overflow: hidden; }
+.photo-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-slot-large { grid-row: 1 / 3; }
+.photo-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 0.5rem; background: linear-gradient(135deg, var(--plum-mid), var(--plum-light)); }
+.photo-placeholder span { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.25); text-align: center; padding: 0 1rem; }
+
+/* SPONSORS */
+.sponsors-section { background: var(--white); padding: 3.5rem 1.5rem; border-top: 1px solid #E8E4F2; }
+.sponsors-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); text-align: center; margin-bottom: 1.75rem; }
+.sponsors-row { max-width: 900px; margin: 0 auto; display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center; align-items: center; }
+.sponsor-item img { height: 40px; width: auto; opacity: 0.7; transition: opacity 0.15s; filter: grayscale(30%); }
+.sponsor-item img:hover { opacity: 1; filter: none; }
+.sponsor-placeholder { height: 36px; width: 120px; background: #EAE6F5; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #B0A8C8; }
+
+/* PRIDEFEST PAGE */
+.pf-hero { background: var(--plum); padding: 5rem 1.5rem 4rem; position: relative; overflow: hidden; }
+.pf-hero::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 50%, rgba(0,181,165,0.08) 0%, transparent 70%); pointer-events: none; }
+.pf-hero-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 2; }
+.pf-year-tag { display: inline-block; background: var(--teal); color: var(--plum); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; padding: 0.3rem 0.85rem; margin-bottom: 1.25rem; }
+.pf-stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--light-rule); margin-top: 3rem; }
+.pf-stat { background: rgba(255,255,255,0.04); padding: 1.5rem; }
+.pf-stat .num { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 2rem; line-height: 1; margin-bottom: 0.25rem; display: block; }
+.pf-stat .lbl { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+/* ROUTE */
+.route-section { background: var(--plum-mid); padding: 5rem 1.5rem; }
+.route-card { background: var(--plum); border: 1px solid var(--light-rule); padding: 2.5rem; margin-top: 2.5rem; }
+.route-steps { display: grid; grid-template-columns: auto 1fr; gap: 0 1.5rem; }
+.route-step-marker { display: flex; flex-direction: column; align-items: center; }
+.route-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--teal); flex-shrink: 0; margin-top: 4px; }
+.route-dot.end { background: var(--gold); }
+.route-line { width: 2px; flex: 1; min-height: 2.5rem; background: var(--light-rule); margin: 0 auto; }
+.route-info { padding-bottom: 2rem; }
+.route-info:last-child { padding-bottom: 0; }
+.route-info .label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.25rem; }
+.route-info .val { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.15rem; color: var(--white); }
+.route-info .sub { font-size: 0.82rem; color: var(--muted); margin-top: 0.15rem; }
+
+/* SCHEDULE */
+.schedule-section { background: var(--off-white); padding: 5rem 1.5rem; }
+.schedule-grid { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1px; background: #E0DBF0; }
+.schedule-row { background: var(--white); display: grid; grid-template-columns: 120px 1fr; }
+.schedule-time { padding: 1.25rem 1.5rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal-dark); border-right: 1px solid #E0DBF0; display: flex; align-items: center; }
+.schedule-item { padding: 1.25rem 1.75rem; }
+.schedule-item strong { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1rem; color: var(--plum); display: block; margin-bottom: 0.15rem; }
+.schedule-item span { font-size: 0.85rem; color: #6B5E84; }
+
+/* INVOLVED */
+.involved-section { background: var(--plum); padding: 5rem 1.5rem; }
+.involved-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--light-rule); margin-top: 2.5rem; }
+.involved-card { background: var(--plum); padding: 2.5rem; display: flex; flex-direction: column; gap: 1rem; transition: background 0.15s; }
+.involved-card:hover { background: var(--plum-mid); }
+.involved-card-num { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 2.5rem; color: rgba(0,181,165,0.2); line-height: 1; }
+.involved-card h3 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.25rem; color: var(--white); line-height: 1.2; }
+.involved-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.65; flex: 1; }
+.involved-card a { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); text-decoration: none; }
+.involved-card a:hover { color: #00CDB8; }
+
+/* TITLEHOLDERS */
+.th-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; padding: 5rem 1.5rem; max-width: 1100px; margin: 0 auto; }
+.th-card { background: var(--white); display: flex; flex-direction: column; }
+.th-photo { aspect-ratio: 3/4; background: var(--plum-mid); overflow: hidden; }
+.th-photo img { width: 100%; height: 100%; object-fit: cover; }
+.th-photo-placeholder { width: 100%; height: 100%; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 1.5rem; background: linear-gradient(180deg, var(--plum-mid) 0%, var(--plum-light) 100%); }
+.th-photo-placeholder span { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.25); }
+.th-info { padding: 1.5rem; border-top: 3px solid var(--teal); }
+.th-title-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal-dark); margin-bottom: 0.4rem; }
+.th-name { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.2rem; color: var(--plum); margin-bottom: 0.25rem; }
+.th-year { font-size: 0.82rem; color: var(--muted); }
+.th-bio { font-size: 0.85rem; color: #6B5E84; margin-top: 0.75rem; line-height: 1.6; }
+
+/* BOARD */
+.board-section { background: var(--plum); padding: 5rem 1.5rem; }
+.board-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+.board-card { background: rgba(255,255,255,0.05); padding: 1.5rem; border-top: 2px solid var(--teal-glow); }
+.board-card-name { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1rem; color: var(--white); margin-bottom: 0.2rem; }
+.board-card-role { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+
+/* ABOUT */
+.about-split { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; padding: 5rem 1.5rem; max-width: 1100px; margin: 0 auto; align-items: start; }
+.about-img { aspect-ratio: 4/3; background: var(--plum-mid); overflow: hidden; }
+.about-img img { width: 100%; height: 100%; object-fit: cover; }
+.about-img-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--plum-mid), var(--plum-light)); }
+.about-img-placeholder span { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.25); }
+.about-body p { font-size: 1rem; color: #4A3870; line-height: 1.8; margin-bottom: 1.25rem; }
+.mission-band { background: var(--off-white); padding: 4rem 1.5rem; }
+.mission-inner { max-width: 780px; margin: 0 auto; text-align: center; }
+.mission-quote { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(1.3rem, 2.5vw, 1.75rem); color: var(--plum); line-height: 1.5; margin-bottom: 1.5rem; }
+
+/* NEWS PAGE */
+.news-page { background: var(--off-white); min-height: 60vh; }
+.news-hero { background: var(--plum); padding: 4rem 1.5rem; }
+.news-full-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; padding: 4rem 1.5rem; max-width: 1100px; margin: 0 auto; }
+.news-card { background: var(--white); border-top: 3px solid var(--teal); padding: 1.75rem; display: flex; flex-direction: column; gap: 0.75rem; cursor: pointer; transition: box-shadow 0.15s; }
+.news-card:hover { box-shadow: 0 4px 20px rgba(42,16,80,0.1); }
+.news-tag { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal-dark); }
+.news-card h3 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.1rem; color: var(--plum); line-height: 1.3; }
+.news-card p { font-size: 0.88rem; color: #6B5E84; line-height: 1.6; flex: 1; }
+.news-date { font-size: 0.75rem; color: var(--muted); }
+
+/* RESOURCES */
+.resources-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; padding: 5rem 1.5rem; max-width: 1100px; margin: 0 auto; }
+.resource-card { background: var(--white); border-left: 4px solid var(--teal); padding: 1.5rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.resource-card h3 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.05rem; color: var(--plum); }
+.resource-card p { font-size: 0.88rem; color: #6B5E84; line-height: 1.6; flex: 1; }
+.resource-card a { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal-dark); text-decoration: none; }
+.resource-card a:hover { color: var(--teal); }
+
+/* FOOTER */
+footer { background: var(--plum); border-top: 3px solid var(--teal); padding: 4rem 1.5rem 0; }
+.footer-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 3rem; padding-bottom: 3rem; border-bottom: 1px solid var(--light-rule); }
+.footer-brand .logo-main { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 1.4rem; color: var(--white); display: block; margin-bottom: 0.25rem; }
+.footer-brand .logo-sub { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); display: block; margin-bottom: 1rem; }
+.footer-brand p { font-size: 0.85rem; color: var(--muted); line-height: 1.65; max-width: 260px; }
+.footer-social { display: flex; gap: 0.75rem; margin-top: 1.25rem; }
+.footer-social a { width: 32px; height: 32px; border: 1px solid var(--light-rule); border-radius: 2px; display: flex; align-items: center; justify-content: center; font-size: 0.78rem; color: var(--muted); text-decoration: none; transition: border-color 0.15s, color 0.15s; }
+.footer-social a:hover { border-color: var(--teal); color: var(--teal); }
+.footer-col h4 { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 1rem; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.footer-col ul li a, .footer-col ul li button { color: var(--muted); text-decoration: none; font-size: 0.88rem; transition: color 0.15s; background: none; border: none; cursor: pointer; font-family: 'Inter', sans-serif; padding: 0; text-align: left; }
+.footer-col ul li a:hover, .footer-col ul li button:hover { color: var(--white); }
+.footer-bottom { max-width: 1100px; margin: 1.5rem auto 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.footer-bottom p, .footer-bottom a { font-size: 0.78rem; color: rgba(255,255,255,0.2); text-decoration: none; }
+.footer-bottom a:hover { color: var(--muted); }
+
+/* LOADING STATES */
+.loading-shimmer { background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.12) 50%, rgba(255,255,255,0.05) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: 3px; }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+.skeleton { height: 1rem; border-radius: 3px; }
+
+/* ANIMATIONS */
+.fade-up { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+.fade-up.d1 { transition-delay: 0.1s; }
+.fade-up.d2 { transition-delay: 0.2s; }
+.fade-up.d3 { transition-delay: 0.3s; }
+@keyframes heroIn { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+.hero-copy { animation: heroIn 0.7s ease both; }
+.hero-card { animation: heroIn 0.7s ease 0.15s both; }
+
+/* MOBILE */
+@media (max-width: 768px) {
+  nav .nav-links { display: none; }
+  nav .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 69px; left: 0; right: 0; background: var(--plum); border-bottom: 2px solid var(--teal); padding: 1rem 1.5rem; gap: 0.5rem; }
+  .hamburger { display: flex; }
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-card { display: none; }
+  .tiles-grid { grid-template-columns: 1fr 1fr; }
+  .news-band-grid { grid-template-columns: 1fr; }
+  .news-full-grid, .th-grid, .resources-grid { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .involved-grid { grid-template-columns: 1fr; }
+  .schedule-row { grid-template-columns: 80px 1fr; }
+  .photo-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .photo-slot-large { grid-row: auto; }
+  .performers-grid { grid-template-columns: 1fr 1fr; }
+  .pf-stat-row { grid-template-columns: 1fr 1fr; }
+  .board-grid { grid-template-columns: 1fr 1fr; }
+  .about-split { grid-template-columns: 1fr; }
+  .util-bar-inner { gap: 0.75rem; }
+  .news-ticker { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NEWS TICKER (populated by JS from news.json) -->
+<div class="news-ticker" id="newsTicker" role="marquee" aria-label="Latest news">
+  <div class="news-ticker-label">Latest</div>
+  <div class="news-ticker-track">
+    <div class="news-ticker-inner" id="tickerInner">
+      <!-- populated by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- UTIL BAR -->
+<div class="util-bar">
+  <div class="util-bar-inner">
+    <span id="util-date">Loading event info...</span>
+    <a id="util-tickets" href="#" target="_blank" rel="noopener">Get Tickets</a>
+    <a href="#" onclick="showPage('involved'); return false;">Volunteer</a>
+    <a href="https://www.paypal.com/donate?hosted_button_id=66GPTGCUP9YKW" target="_blank" rel="noopener">Donate</a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <button class="nav-logo" onclick="showPage('home')" aria-label="Go to homepage">
+      <span class="nav-logo-main">Albuquerque Pride</span>
+      <span class="nav-logo-sub" id="nav-logo-sub">Est. 1976</span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><button onclick="showPage('pridefest')" id="nav-pridefest">PrideFest</button></li>
+      <li><button onclick="showPage('involved')" id="nav-involved">Get Involved</button></li>
+      <li><button onclick="showPage('titleholders')" id="nav-titleholders">Titleholders</button></li>
+      <li><button onclick="showPage('about')" id="nav-about">About</button></li>
+      <li><button onclick="showPage('news')" id="nav-news">News</button></li>
+      <li><button onclick="showPage('resources')" id="nav-resources">Resources</button></li>
+      <li><a href="https://www.paypal.com/donate?hosted_button_id=66GPTGCUP9YKW" target="_blank" rel="noopener" class="nav-donate">Donate</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Open navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ============================================================ HOME -->
+<div id="page-home" class="page active">
+
+<header class="hero" role="banner">
+  <div class="hero-bg-img" aria-hidden="true"></div>
+  <svg class="hero-zia" viewBox="0 0 200 200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="100" r="30" fill="white"/>
+    <g stroke="white" stroke-width="6" stroke-linecap="round">
+      <line x1="100" y1="60" x2="100" y2="20"/><line x1="90" y1="62" x2="80" y2="24"/><line x1="112" y1="62" x2="122" y2="24"/>
+      <line x1="100" y1="140" x2="100" y2="180"/><line x1="90" y1="138" x2="80" y2="176"/><line x1="112" y1="138" x2="122" y2="176"/>
+      <line x1="60" y1="100" x2="20" y2="100"/><line x1="62" y1="90" x2="24" y2="80"/><line x1="62" y1="112" x2="24" y2="122"/>
+      <line x1="140" y1="100" x2="180" y2="100"/><line x1="138" y1="90" x2="176" y2="80"/><line x1="138" y1="112" x2="176" y2="122"/>
+    </g>
+  </svg>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="hero-eyebrow" id="hero-eyebrow">Albuquerque Pride · 50th Anniversary</p>
+      <h1 id="hero-h1">Fifty Years<br>of <em><span class="pride-text">Unity.</span></em></h1>
+      <p class="hero-theme" id="hero-theme">"None of us are free until all of us are free"</p>
+      <div class="hero-actions">
+        <a href="#" id="hero-tickets-btn" target="_blank" rel="noopener" class="btn-primary">Get Tickets</a>
+        <button class="btn-secondary" onclick="showPage('pridefest')">Event Details</button>
+      </div>
+    </div>
+    <div class="hero-card" aria-label="Event info">
+      <div class="hero-card-row">
+        <span class="hero-card-label">Date</span>
+        <span class="hero-card-value" id="card-date">Loading...</span>
+        <span class="hero-card-sub" id="card-times"></span>
+      </div>
+      <div class="hero-card-divider"></div>
+      <div class="hero-card-row">
+        <span class="hero-card-label">Festival</span>
+        <span class="hero-card-value" id="card-location"></span>
+        <span class="hero-card-sub" id="card-address"></span>
+      </div>
+      <div class="hero-card-divider"></div>
+      <div class="hero-card-row">
+        <span class="hero-card-label">Parade Route</span>
+        <span class="hero-card-value" id="card-route" style="font-size:1rem;"></span>
+      </div>
+      <div class="hero-card-divider"></div>
+      <a href="#" id="card-tickets-btn" target="_blank" rel="noopener" class="tickets-btn">Purchase Tickets</a>
+    </div>
+  </div>
+</header>
+
+<!-- NEWS BAND -->
+<div class="news-band">
+  <div class="news-band-inner">
+    <div class="news-band-header">
+      <h2>Latest from ABQ Pride</h2>
+      <button onclick="showPage('news')">View All &rarr;</button>
+    </div>
+    <div class="news-band-grid" id="newsBand">
+      <!-- populated by JS -->
+      <div class="news-band-primary"><div class="loading-shimmer skeleton" style="height:0.75rem;width:80px;margin-bottom:0.75rem;"></div><div class="loading-shimmer skeleton" style="height:1.5rem;margin-bottom:0.5rem;"></div><div class="loading-shimmer skeleton" style="height:1rem;"></div></div>
+      <div class="news-band-secondary"><div class="loading-shimmer skeleton" style="height:0.75rem;width:60px;margin-bottom:0.5rem;"></div><div class="loading-shimmer skeleton" style="height:1rem;"></div></div>
+      <div class="news-band-secondary"><div class="loading-shimmer skeleton" style="height:0.75rem;width:60px;margin-bottom:0.5rem;"></div><div class="loading-shimmer skeleton" style="height:1rem;"></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="action-tiles">
+  <div class="action-tiles-inner">
+    <p class="action-tiles-heading">Be Part of PrideFest</p>
+    <div class="tiles-grid">
+      <button class="tile" onclick="showPage('involved')"><span class="tile-icon">🤝</span><h3>Volunteer</h3><p>Help make PrideFest happen. We need volunteers for setup, info booths, accessibility support, and more.</p><span class="tile-cta">Sign Up &rarr;</span></button>
+      <button class="tile" onclick="showPage('involved')"><span class="tile-icon">🎪</span><h3>Become a Vendor</h3><p>Reserve your space at PrideFest. Showcase your organization, sell your products, or share your services.</p><span class="tile-cta">Apply &rarr;</span></button>
+      <button class="tile" onclick="showPage('involved')"><span class="tile-icon">🎤</span><h3>Perform</h3><p>Musicians, drag performers, dancers. Apply to perform on one of our stages at PrideFest.</p><span class="tile-cta">Apply &rarr;</span></button>
+      <button class="tile" onclick="showPage('involved')"><span class="tile-icon">🌟</span><h3>Become a Sponsor</h3><p>Support New Mexico's biggest Pride celebration and connect your brand with the LGBTQ+ community.</p><span class="tile-cta">Partner with Us &rarr;</span></button>
+    </div>
+  </div>
+</div>
+
+<section class="headliners">
+  <div class="section-inner">
+    <p class="section-eyebrow fade-up">PrideFest Performers</p>
+    <h2 class="section-heading fade-up d1" id="home-headliners-heading">Headliners</h2>
+    <p class="section-lead fade-up d2">Celebrating with local legends and national talent at Civic Plaza.</p>
+    <div class="headliners-host fade-up d2" id="home-host-block" style="display:none;">
+      <span>Host</span>
+      <span id="home-host-name"></span>
+    </div>
+    <div class="performers-grid fade-up d3" id="home-performers">
+      <!-- populated by JS -->
+    </div>
+  </div>
+</section>
+
+<section class="photo-section">
+  <div class="section-inner">
+    <p class="section-eyebrow dark">From the Community</p>
+    <h2 class="section-heading on-light fade-up">ABQ <span class="pride-text-gentle">Pride</span> in Photos</h2>
+    <div class="photo-grid">
+      <div class="photo-slot photo-slot-large"><div class="photo-placeholder"><span>Add gallery-1.jpg<br>parade or crowd shot</span></div></div>
+      <div class="photo-slot"><div class="photo-placeholder"><span>gallery-2.jpg</span></div></div>
+      <div class="photo-slot"><div class="photo-placeholder"><span>gallery-3.jpg</span></div></div>
+      <div class="photo-slot"><div class="photo-placeholder"><span>gallery-4.jpg</span></div></div>
+      <div class="photo-slot"><div class="photo-placeholder"><span>gallery-5.jpg</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="sponsors-section">
+  <p class="sponsors-label">Thank You to Our Sponsors</p>
+  <div class="sponsors-row" id="home-sponsors">
+    <div class="sponsor-placeholder">Sponsor</div>
+    <div class="sponsor-placeholder">Sponsor</div>
+    <div class="sponsor-placeholder">Sponsor</div>
+  </div>
+</div>
+
+<footer role="contentinfo" id="footer-home"><!-- populated by JS --></footer>
+</div><!-- end home -->
+
+<!-- ============================================================ PRIDEFEST -->
+<div id="page-pridefest" class="page">
+<div class="pf-hero">
+  <div class="pf-hero-inner">
+    <span class="pf-year-tag" id="pf-tag">PrideFest</span>
+    <h1 class="section-heading" style="font-size:clamp(2.5rem,6vw,4.5rem);max-width:700px;margin-bottom:1rem;" id="pf-hero-h1">
+      <span class="pride-text">Unity</span>
+    </h1>
+    <p class="section-lead" id="pf-lead" style="margin-bottom:2rem;"></p>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+      <a href="#" id="pf-tickets-btn" target="_blank" rel="noopener" class="btn-primary">Purchase Tickets</a>
+      <a href="https://maps.google.com/?q=Civic+Plaza+301+Tijeras+Ave+NW+Albuquerque+NM" target="_blank" rel="noopener" class="btn-secondary">Get Directions</a>
+    </div>
+    <div class="pf-stat-row">
+      <div class="pf-stat"><span class="num pride-text-gentle" id="pf-year-num">50</span><span class="lbl">Years of Pride in ABQ</span></div>
+      <div class="pf-stat"><span class="num pride-text-gentle" id="pf-fest-open"></span><span class="lbl">Festival Opens</span></div>
+      <div class="pf-stat"><span class="num pride-text-gentle" id="pf-parade-time"></span><span class="lbl">Parade Steps Off</span></div>
+      <div class="pf-stat"><span class="num pride-text-gentle">Free</span><span class="lbl">General Admission</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="route-section">
+  <div class="section-inner">
+    <p class="section-eyebrow">Pride Parade</p>
+    <h2 class="section-heading">Parade Route</h2>
+    <p class="section-lead">The parade steps off at <span id="route-time"></span>. Spectators line Central Avenue; arrive early for a good spot.</p>
+    <div class="route-card">
+      <div class="route-steps">
+        <div class="route-step-marker"><div class="route-dot"></div><div class="route-line"></div></div>
+        <div class="route-info"><p class="label">Start · <span id="route-start-time"></span></p><p class="val" id="route-start-loc"></p><p class="sub">Nob Hill, where the parade forms</p></div>
+        <div class="route-step-marker"><div class="route-dot" style="background:var(--muted);"></div><div class="route-line"></div></div>
+        <div class="route-info"><p class="label">Along</p><p class="val">Central Avenue</p><p class="sub">West through Nob Hill and into Downtown</p></div>
+        <div class="route-step-marker"><div class="route-dot end"></div><div style="flex:1;"></div></div>
+        <div class="route-info"><p class="label" style="color:var(--gold);">End</p><p class="val" id="route-end-loc"></p><p class="sub">Then head downtown for PrideFest at Civic Plaza</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="schedule-section">
+  <div class="section-inner">
+    <p class="section-eyebrow dark">Day of Events</p>
+    <h2 class="section-heading on-light">Schedule</h2>
+    <div class="schedule-grid">
+      <div class="schedule-row"><div class="schedule-time" id="sched-parade-time"></div><div class="schedule-item"><strong>Pride Parade</strong><span id="sched-parade-route"></span></div></div>
+      <div class="schedule-row"><div class="schedule-time" id="sched-open-time"></div><div class="schedule-item"><strong>PrideFest Opens at Civic Plaza</strong><span>Vendor booths, community organizations, food trucks, and stages open.</span></div></div>
+      <div class="schedule-row"><div class="schedule-time">2:00 PM</div><div class="schedule-item"><strong>Opening Ceremony &amp; Titleholders</strong><span>Welcome by host <span id="sched-host"></span>. 2026 NM Pride Titleholders recognized.</span></div></div>
+      <div class="schedule-row"><div class="schedule-time">3:00 PM</div><div class="schedule-item"><strong>Performances Begin</strong><span id="sched-performers"></span></div></div>
+      <div class="schedule-row"><div class="schedule-time">5:30 PM</div><div class="schedule-item"><strong>Headliners</strong><span id="sched-headliners"></span></div></div>
+      <div class="schedule-row"><div class="schedule-time" id="sched-close-time"></div><div class="schedule-item"><strong>PrideFest Closes</strong><span>Post-parade parties continue at venues throughout Albuquerque.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="involved-section">
+  <div class="section-inner">
+    <p class="section-eyebrow">Be Part of It</p>
+    <h2 class="section-heading">Get Involved</h2>
+    <p class="section-lead">PrideFest is made by the community, for the community.</p>
+    <div class="involved-grid">
+      <div class="involved-card"><span class="involved-card-num">01</span><h3>Volunteer</h3><p>Setup, accessibility support, information booths, stage crew, and cleanup. No experience required.</p><a href="https://www.abqpride.com/?page_id=1592" target="_blank" rel="noopener">Sign Up &rarr;</a></div>
+      <div class="involved-card"><span class="involved-card-num">02</span><h3>Register for the Parade</h3><p>Organizations, businesses, community groups, and individuals are all welcome to march.</p><a href="https://www.abqpride.com/?page_id=268" target="_blank" rel="noopener">Parade Registration &rarr;</a></div>
+      <div class="involved-card"><span class="involved-card-num">03</span><h3>Perform at PrideFest</h3><p>Musicians, drag performers, dancers, and spoken word artists. All genres and styles welcome.</p><a href="https://www.abqpride.com/?page_id=1545" target="_blank" rel="noopener">Performer Application &rarr;</a></div>
+      <div class="involved-card"><span class="involved-card-num">04</span><h3>Become a Sponsor</h3><p>Connect your brand with New Mexico's LGBTQ+ community. Sponsorship supports year-round programming.</p><a href="https://abqpride.com/machform/view.php?id=14372" target="_blank" rel="noopener">Partnership Request &rarr;</a></div>
+    </div>
+  </div>
+</section>
+<footer role="contentinfo" id="footer-pridefest"></footer>
+</div><!-- end pridefest -->
+
+<!-- ============================================================ GET INVOLVED -->
+<div id="page-involved" class="page">
+<div class="pf-hero" style="padding-bottom:3rem;">
+  <div class="pf-hero-inner">
+    <span class="pf-year-tag">Get Involved</span>
+    <h1 class="section-heading" style="font-size:clamp(2.5rem,6vw,4rem);margin-bottom:1rem;">Be Part of <span class="pride-text">PrideFest</span></h1>
+    <p class="section-lead" style="margin-bottom:0;">Volunteer, perform, exhibit, or sponsor. PrideFest is made by the community.</p>
+  </div>
+</div>
+<section class="involved-section" style="padding-top:4rem;">
+  <div class="section-inner">
+    <div class="involved-grid">
+      <div class="involved-card"><span class="involved-card-num">01</span><h3>Volunteer</h3><p>We need hundreds of volunteers to make PrideFest happen. Shifts for setup, info booths, accessibility support, stage crew, and more. No experience needed.</p><a href="https://www.abqpride.com/?page_id=1592" target="_blank" rel="noopener">Sign Up to Volunteer &rarr;</a></div>
+      <div class="involved-card"><span class="involved-card-num">02</span><h3>March in the Parade</h3><p>Individuals, organizations, businesses, and community groups can all participate in the Pride Parade. Registration is open.</p><a href="https://www.abqpride.com/?page_id=268" target="_blank" rel="noopener">Parade Registration &rarr;</a></div>
+      <div class="involved-card"><span class="involved-card-num">03</span><h3>Perform</h3><p>Musicians, drag artists, dancers, and spoken word performers. Apply to take the stage at PrideFest. All styles and experience levels welcome.</p><a href="https://www.abqpride.com/?page_id=1545" target="_blank" rel="noopener">Performer Application &rarr;</a></div>
+      <div class="involved-card"><span class="involved-card-num">04</span><h3>Exhibit or Vend</h3><p>Reserve your booth at Civic Plaza. Community organizations, businesses, artists, and nonprofits are all welcome. Applications open.</p><a href="https://www.abqpride.com/?page_id=268" target="_blank" rel="noopener">Exhibitor Application &rarr;</a></div>
+      <div class="involved-card"><span class="involved-card-num">05</span><h3>Become a Sponsor</h3><p>Sponsorship packages support year-round programming, the parade, and PrideFest itself. Connect your brand with New Mexico's LGBTQ+ community.</p><a href="https://abqpride.com/machform/view.php?id=14372" target="_blank" rel="noopener">Partnership Request &rarr;</a></div>
+      <div class="involved-card"><span class="involved-card-num">06</span><h3>Donate</h3><p>ABQ Pride is a nonprofit organization. Your donation supports LGBTQ+ visibility and community programming throughout the year.</p><a href="https://www.paypal.com/donate?hosted_button_id=66GPTGCUP9YKW" target="_blank" rel="noopener">Donate Now &rarr;</a></div>
+    </div>
+  </div>
+</section>
+<footer role="contentinfo" id="footer-involved"></footer>
+</div>
+
+<!-- ============================================================ TITLEHOLDERS -->
+<div id="page-titleholders" class="page">
+<div class="pf-hero">
+  <div class="pf-hero-inner">
+    <span class="pf-year-tag">Titleholders</span>
+    <h1 class="section-heading" style="font-size:clamp(2.5rem,6vw,4rem);margin-top:1rem;margin-bottom:0.75rem;">New Mexico <span class="pride-text">Pride</span> Royalty</h1>
+    <p class="section-lead" style="margin-bottom:0;">Our titleholders represent the New Mexico LGBTQ+ community, advocate year-round, and carry the spirit of Pride into every corner of the state.</p>
+  </div>
+</div>
+<div style="background:var(--off-white);padding:1.5rem 1.5rem 0;"><div style="max-width:1100px;margin:0 auto;"><p class="section-eyebrow dark" id="th-current-label" style="margin-bottom:0.5rem;">Current Titleholders</p></div></div>
+<div class="th-grid" id="th-current-grid" style="padding-top:2rem;"></div>
+<div style="background:var(--off-white);padding:0 1.5rem 5rem;">
+  <div style="max-width:1100px;margin:0 auto;">
+    <p class="section-eyebrow dark" style="margin-bottom:1.5rem;padding-top:3rem;">Past Titleholders</p>
+    <div id="th-archive-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1px;background:#E0DBF0;"></div>
+  </div>
+</div>
+<footer role="contentinfo" id="footer-titleholders"></footer>
+</div>
+
+<!-- ============================================================ ABOUT -->
+<div id="page-about" class="page">
+<div class="pf-hero">
+  <div class="pf-hero-inner">
+    <span class="pf-year-tag">About ABQ Pride</span>
+    <h1 class="section-heading" style="font-size:clamp(2.5rem,6vw,4rem);margin-top:1rem;margin-bottom:0.75rem;">50 Years of <span class="pride-text">Community</span></h1>
+    <p class="section-lead" style="margin-bottom:0;">Albuquerque Pride has been organizing New Mexico's LGBTQ+ community since 1976. We are a nonprofit organization dedicated to visibility, unity, and advocacy.</p>
+  </div>
+</div>
+<div class="mission-band">
+  <div class="mission-inner">
+    <p style="font-size:0.7rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--teal-dark);margin-bottom:0.75rem;">Our Mission</p>
+    <p class="mission-quote">"To promote the health, wellness, visibility, and unity of New Mexico's LGBTQ+ community through education, advocacy, and celebration."</p>
+    <p style="font-size:0.85rem;color:var(--muted);">Albuquerque Pride, Inc. · Nonprofit Organization · Est. 1976</p>
+  </div>
+</div>
+<div class="about-split">
+  <div><div class="about-img"><div class="about-img-placeholder"><span>Add about-photo.jpg</span></div></div></div>
+  <div class="about-body">
+    <p style="font-size:0.7rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--teal-dark);margin-bottom:1rem;">Our Story</p>
+    <p>The first Albuquerque Pride event took place in 1976 as a small gathering of LGBTQ+ community members in a city where visibility was still a radical act. Fifty years later, PrideFest draws thousands of New Mexicans to Civic Plaza for a celebration of how far the community has come and a reminder of how much further we have to go.</p>
+    <p>We operate year-round, supporting LGBTQ+ organizations across New Mexico, awarding community grants, and organizing events beyond PrideFest. Our volunteer board and committee members give their time to make this work possible.</p>
+    <p>The 2026 festival marks our 50th anniversary. This year's theme, <em>Unity</em>, reflects a moment when community solidarity matters more than ever.</p>
+    <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;">
+      <a href="https://www.paypal.com/donate?hosted_button_id=66GPTGCUP9YKW" target="_blank" rel="noopener" class="btn-magenta">Support Our Work</a>
+      <a href="mailto:admin@abqpride.com" class="btn-outline-light">Contact Us</a>
+    </div>
+  </div>
+</div>
+<section class="board-section">
+  <div class="section-inner">
+    <p class="section-eyebrow">Leadership</p>
+    <h2 class="section-heading fade-up">Board of Directors</h2>
+    <div class="board-grid" id="board-grid"></div>
+  </div>
+</section>
+<footer role="contentinfo" id="footer-about"></footer>
+</div>
+
+<!-- ============================================================ NEWS -->
+<div id="page-news" class="page news-page">
+<div class="news-hero">
+  <div style="max-width:1100px;margin:0 auto;">
+    <span class="pf-year-tag">News &amp; Announcements</span>
+    <h1 class="section-heading" style="font-size:clamp(2.5rem,6vw,4rem);margin-top:1rem;margin-bottom:0.75rem;">From the <span class="pride-text">Organization</span></h1>
+    <p class="section-lead" style="margin-bottom:0;">Updates, announcements, and community news from ABQ Pride.</p>
+  </div>
+</div>
+<div class="news-full-grid" id="news-full-grid"></div>
+<footer role="contentinfo" id="footer-news"></footer>
+</div>
+
+<!-- ============================================================ RESOURCES -->
+<div id="page-resources" class="page">
+<div class="pf-hero">
+  <div class="pf-hero-inner">
+    <span class="pf-year-tag">Community Resources</span>
+    <h1 class="section-heading" style="font-size:clamp(2.5rem,6vw,4rem);margin-top:1rem;margin-bottom:0.75rem;">New Mexico <span class="pride-text">LGBTQ+</span> Resources</h1>
+    <p class="section-lead" style="margin-bottom:0;">Organizations, helplines, and community resources serving New Mexico's LGBTQ+ community year-round.</p>
+  </div>
+</div>
+<div class="resources-grid">
+  <div class="resource-card fade-up"><h3>Equality New Mexico</h3><p>New Mexico's statewide LGBTQ+ advocacy organization, working to advance equality through legislation, education, and community organizing.</p><a href="https://equalnm.org" target="_blank" rel="noopener">equalnm.org &rarr;</a></div>
+  <div class="resource-card fade-up d1"><h3>LGBTQ+ Resource Center at UNM</h3><p>Support, programming, and advocacy for LGBTQ+ students, faculty, and staff at the University of New Mexico.</p><a href="https://lgbtqrc.unm.edu" target="_blank" rel="noopener">lgbtqrc.unm.edu &rarr;</a></div>
+  <div class="resource-card fade-up"><h3>Southwest CARE Center</h3><p>HIV and sexual health care, prevention, and support services throughout New Mexico. Open to all communities.</p><a href="https://swcare.com" target="_blank" rel="noopener">swcare.com &rarr;</a></div>
+  <div class="resource-card fade-up d1"><h3>Transgender Resource Center of NM</h3><p>Support services, community, and advocacy for transgender and gender-diverse people across New Mexico.</p><a href="https://tgrcnm.org" target="_blank" rel="noopener">tgrcnm.org &rarr;</a></div>
+  <div class="resource-card fade-up"><h3>Crisis Support · Trevor Project</h3><p>24/7 crisis support for LGBTQ+ youth. Call 1-866-488-7386, text START to 678-678, or chat at TheTrevorProject.org.</p><a href="https://www.thetrevorproject.org" target="_blank" rel="noopener">thetrevorproject.org &rarr;</a></div>
+  <div class="resource-card fade-up d1"><h3>PFLAG Albuquerque</h3><p>Support, education, and advocacy for LGBTQ+ people and their families, friends, and allies in the Albuquerque area.</p><a href="https://pflag.org/chapter/pflag-albuquerque" target="_blank" rel="noopener">pflag.org &rarr;</a></div>
+  <div class="resource-card fade-up"><h3>National LGBTQ+ Hotline</h3><p>Peer support, information, and local resources for LGBTQ+ people. Call 1-888-843-4564 or text to chat online.</p><a href="https://www.glbthotline.org" target="_blank" rel="noopener">glbthotline.org &rarr;</a></div>
+  <div class="resource-card fade-up d1"><h3>Crisis Text Line</h3><p>Text HOME to 741741 for free, confidential crisis support 24/7. Available to anyone in the US, including LGBTQ+ individuals in crisis.</p><a href="https://www.crisistextline.org" target="_blank" rel="noopener">crisistextline.org &rarr;</a></div>
+</div>
+<footer role="contentinfo" id="footer-resources"></footer>
+</div>
+
+<script>
+// ============================================================
+// DATA LOADING
+// ============================================================
+
+const DATA = {};
+
+async function loadAll() {
+  try {
+    const [event, titleholders, board, sponsors] = await Promise.all([
+      fetch('./data/event.json').then(r => r.json()),
+      fetch('./data/titleholders.json').then(r => r.json()),
+      fetch('./data/board.json').then(r => r.json()),
+      fetch('./data/sponsors.json').then(r => r.json()),
+    ]);
+    DATA.event = event;
+    DATA.titleholders = titleholders;
+    DATA.board = board;
+    DATA.sponsors = sponsors;
+  } catch(e) {
+    console.warn('Data load error:', e);
+  }
+
+  // Load news (markdown files with frontmatter)
+  try {
+    // In production these would be pre-built to a news-index.json by Netlify build
+    // For the demo, we parse the static files directly
+    DATA.news = await loadNews();
+  } catch(e) {
+    DATA.news = [];
+  }
+
+  renderAll();
+}
+
+async function loadNews() {
+  const data = await fetch('./data/news-index.json').then(r => r.json());
+  return data.sort((a, b) => new Date(b.date) - new Date(a.date));
+}
+
+// ============================================================
+// RENDERING
+// ============================================================
+
+function fmt(date) {
+  return new Date(date + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+}
+
+function renderAll() {
+  const ev = DATA.event || {};
+  const th = DATA.titleholders || {};
+  const bd = DATA.board || {};
+  const sp = DATA.sponsors || {};
+  const news = DATA.news || [];
+
+  // ── Util bar & nav ──────────────────────────────────────────
+  const utilDate = document.getElementById('util-date');
+  if (utilDate) utilDate.textContent = `🏳️‍🌈 ${ev.date_display || ''} · Civic Plaza`;
+  const utilTickets = document.getElementById('util-tickets');
+  if (utilTickets) utilTickets.href = ev.ticket_url || '#';
+  const logoSub = document.getElementById('nav-logo-sub');
+  if (logoSub) logoSub.textContent = `Est. 1976 · ${ev.year || ''}`;
+
+  // ── Hero ────────────────────────────────────────────────────
+  const eyebrow = document.getElementById('hero-eyebrow');
+  if (eyebrow) eyebrow.textContent = `Albuquerque Pride · ${ev.year || ''} · ${ev.year ? (ev.year - 1976 + 1) : '50'}th Anniversary`;
+  const heroH1 = document.getElementById('hero-h1');
+  if (heroH1) heroH1.innerHTML = `Fifty Years<br>of <em><span class="pride-text">${ev.theme || 'Unity'}.</span></em>`;
+  // Update page title dynamically
+  if (ev.title) document.title = `${ev.title} | Albuquerque Pride`;
+  const heroTheme = document.getElementById('hero-theme');
+  if (heroTheme && ev.theme_quote) heroTheme.textContent = `"${ev.theme_quote}"`;
+  const heroTickets = document.getElementById('hero-tickets-btn');
+  if (heroTickets) heroTickets.href = ev.ticket_url || '#';
+  const cardDate = document.getElementById('card-date');
+  if (cardDate) cardDate.textContent = ev.date_display || '';
+  const cardTimes = document.getElementById('card-times');
+  if (cardTimes) cardTimes.textContent = `Parade ${ev.parade_time} · Fest ${ev.fest_open}–${ev.fest_close}`;
+  const cardLoc = document.getElementById('card-location');
+  if (cardLoc) cardLoc.textContent = ev.location || '';
+  const cardAddr = document.getElementById('card-address');
+  if (cardAddr) cardAddr.textContent = ev.address || '';
+  const cardRoute = document.getElementById('card-route');
+  if (cardRoute) cardRoute.textContent = `${ev.parade_start} to ${ev.parade_end}`;
+  const cardTickets = document.getElementById('card-tickets-btn');
+  if (cardTickets) cardTickets.href = ev.ticket_url || '#';
+
+  // ── PrideFest page ──────────────────────────────────────────
+  const pfTag = document.getElementById('pf-tag');
+  if (pfTag) pfTag.textContent = `PrideFest ${ev.year || ''}`;
+  const pfH1 = document.getElementById('pf-hero-h1');
+  if (pfH1) pfH1.innerHTML = `<span class="pride-text">${ev.theme || 'Unity'}</span> — ${ev.theme_quote || ''}`;  // ev.title available for further use
+  const pfLead = document.getElementById('pf-lead');
+  if (pfLead) pfLead.textContent = `${ev.date_display || ''} · ${ev.location || ''}, Downtown Albuquerque · Free and open to all`;
+  const pfTickets = document.getElementById('pf-tickets-btn');
+  if (pfTickets) pfTickets.href = ev.ticket_url || '#';
+  const pfYearNum = document.getElementById('pf-year-num');
+  if (pfYearNum) pfYearNum.textContent = ev.year ? ev.year - 1976 + 1 : '50';
+  const pfOpen = document.getElementById('pf-fest-open');
+  if (pfOpen) pfOpen.textContent = ev.fest_open || '';
+  const pfParade = document.getElementById('pf-parade-time');
+  if (pfParade) pfParade.textContent = ev.parade_time || '';
+
+  // Route
+  const routeTime = document.getElementById('route-time');
+  if (routeTime) routeTime.textContent = ev.parade_time || '';
+  const routeStartTime = document.getElementById('route-start-time');
+  if (routeStartTime) routeStartTime.textContent = ev.parade_time || '';
+  const routeStart = document.getElementById('route-start-loc');
+  if (routeStart) routeStart.textContent = ev.parade_start || '';
+  const routeEnd = document.getElementById('route-end-loc');
+  if (routeEnd) routeEnd.textContent = ev.parade_end || '';
+
+  // Schedule
+  const schedParadeTime = document.getElementById('sched-parade-time');
+  if (schedParadeTime) schedParadeTime.textContent = ev.parade_time || '';
+  const schedParadeRoute = document.getElementById('sched-parade-route');
+  if (schedParadeRoute) schedParadeRoute.textContent = `Central Ave from ${ev.parade_start} to ${ev.parade_end}. Free and open to all spectators.`;
+  const schedOpen = document.getElementById('sched-open-time');
+  if (schedOpen) schedOpen.textContent = ev.fest_open || '';
+  const schedClose = document.getElementById('sched-close-time');
+  if (schedClose) schedClose.textContent = ev.fest_close || '';
+  const schedHost = document.getElementById('sched-host');
+  if (schedHost) schedHost.textContent = ev.host || '';
+  const nonHeadliners = (ev.performers || []).map(p => p.name).join(', ');
+  const headliners = (ev.headliners || []).map(p => p.name).join(', ');
+  const schedPerformers = document.getElementById('sched-performers');
+  if (schedPerformers) schedPerformers.textContent = nonHeadliners;
+  const schedHeadliners = document.getElementById('sched-headliners');
+  if (schedHeadliners) schedHeadliners.textContent = headliners;
+
+  // ── Performers ──────────────────────────────────────────────
+  if (ev.host) {
+    const hostBlock = document.getElementById('home-host-block');
+    const hostName = document.getElementById('home-host-name');
+    if (hostBlock) hostBlock.style.display = 'inline-flex';
+    if (hostName) hostName.textContent = ev.host;
+  }
+  const perfGrid = document.getElementById('home-performers');
+  if (perfGrid) {
+    const allPerformers = [
+      ...(ev.headliners || []).map(p => ({ ...p, isHeadliner: true })),
+      ...(ev.performers || []).map(p => ({ ...p, isHeadliner: false })),
+    ];
+    perfGrid.innerHTML = allPerformers.map(p =>
+      `<div class="performer-card ${p.isHeadliner ? 'headliner' : ''}">
+        ${p.img ? `<img src="${p.img}" alt="${p.name}" style="width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:0.75rem;">` : ''}
+        <p class="performer-name">${p.name}</p>
+        <p class="performer-note">${p.caption || ''}</p>
+      </div>`
+    ).join('') +
+    `<div class="performer-card" style="background:var(--teal-glow);border:1px solid rgba(0,181,165,0.2);">
+      <p class="performer-name" style="color:var(--teal);">+ More TBA</p>
+      <p class="performer-note">Local &amp; national performers</p>
+    </div>`;
+  }
+
+  // ── News ticker ─────────────────────────────────────────────
+  const tickerInner = document.getElementById('tickerInner');
+  if (tickerInner && news.length) {
+    const items = news.filter(n => n.featured !== 'false').slice(0, 6);
+    const html = [...items, ...items].map(n =>
+      `<button class="news-ticker-item" onclick="showPage('news')" style="background:none;border:none;">
+        <span class="news-ticker-dot"></span>
+        <span>${n.title}</span>
+      </button>`
+    ).join('');
+    tickerInner.innerHTML = html;
+  }
+
+  // ── News band (homepage) ────────────────────────────────────
+  const newsBand = document.getElementById('newsBand');
+  if (newsBand && news.length) {
+    const featured = news.slice(0, 3);
+    let html = '';
+    featured.forEach((n, i) => {
+      if (i === 0) {
+        html += `<div class="news-band-primary" onclick="showPage('news')">
+          <span class="tag">${n.tag || 'News'}</span>
+          <h3>${n.title}</h3>
+          <p>${n.summary || ''}</p>
+          <span class="date">${n.date ? fmt(n.date) : ''}</span>
+        </div>`;
+      } else {
+        html += `<div class="news-band-secondary" onclick="showPage('news')">
+          <span class="tag">${n.tag || 'News'}</span>
+          <h3>${n.title}</h3>
+          <span class="date">${n.date ? fmt(n.date) : ''}</span>
+        </div>`;
+      }
+    });
+    newsBand.innerHTML = html;
+  }
+
+  // ── Full news page ──────────────────────────────────────────
+  const newsGrid = document.getElementById('news-full-grid');
+  if (newsGrid) {
+    newsGrid.innerHTML = news.length
+      ? news.map(n => `
+        <div class="news-card">
+          <span class="news-tag">${n.tag || 'News'}</span>
+          <h3>${n.title}</h3>
+          <p>${n.summary || ''}</p>
+          <span class="news-date">${n.date ? fmt(n.date) : ''}</span>
+        </div>`).join('')
+      : '<p style="color:var(--muted);padding:2rem 0;">No news posts yet.</p>';
+  }
+
+  // ── Sponsors ────────────────────────────────────────────────
+  const sponsorsRow = document.getElementById('home-sponsors');
+  if (sponsorsRow && sp.sponsors && sp.sponsors.length) {
+    sponsorsRow.innerHTML = sp.sponsors.map(s =>
+      `<a href="${s.url}" target="_blank" rel="noopener" class="sponsor-item">
+        <img src="${s.logo}" alt="${s.name}">
+      </a>`
+    ).join('');
+  }
+
+  // ── Titleholders ────────────────────────────────────────────
+  const thLabel = document.getElementById('th-current-label');
+  if (thLabel) thLabel.textContent = `${ev.year || ''} Titleholders`;
+
+  const thGrid = document.getElementById('th-current-grid');
+  if (thGrid) {
+    thGrid.innerHTML = (th.current || []).map(t => `
+      <div class="th-card fade-up">
+        <div class="th-photo">
+          ${t.photo
+            ? `<img src="${t.photo}" alt="${t.name}">`
+            : `<div class="th-photo-placeholder"><span>Add photo</span></div>`}
+        </div>
+        <div class="th-info">
+          <p class="th-title-label">${t.title}</p>
+          <p class="th-name">${t.name || 'Name TBA'}</p>
+          <p class="th-year">Reigning ${t.year}</p>
+          ${t.bio ? `<p class="th-bio">${t.bio}</p>` : ''}
+        </div>
+      </div>`).join('');
+  }
+
+  const thArchive = document.getElementById('th-archive-grid');
+  if (thArchive) {
+    thArchive.innerHTML = (th.archive || []).map(a => `
+      <div style="background:var(--white);padding:1.25rem;">
+        <p style="font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--teal-dark);margin-bottom:0.3rem;">${a.year}</p>
+        <p style="font-family:'Playfair Display',serif;font-size:0.95rem;color:var(--plum);">
+          ${[a.mr, a.miss, a.mx].filter(Boolean).join(' · ') || 'Records pending'}
+        </p>
+      </div>`).join('');
+  }
+
+  // ── Board ────────────────────────────────────────────────────
+  const boardGrid = document.getElementById('board-grid');
+  if (boardGrid) {
+    boardGrid.innerHTML = (bd.members || []).filter(m => m.name).map((m, i) => `
+      <div class="board-card fade-up ${i > 0 ? 'd' + Math.min(i, 3) : ''}">
+        <p class="board-card-name">${m.name}</p>
+        <p class="board-card-role">${m.role}</p>
+      </div>`).join('');
+  }
+
+  // ── Footers ──────────────────────────────────────────────────
+  const footerHTML = `
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-main">Albuquerque Pride</span>
+        <span class="logo-sub">Est. 1976 · ${ev.year ? ev.year - 1976 + 1 : '50'} Years of Community</span>
+        <p>New Mexico's LGBTQ+ pride organization, celebrating community, visibility, and unity since 1976.</p>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/ABQpride" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+          <a href="https://twitter.com/abq_pride" target="_blank" rel="noopener" aria-label="Twitter">𝕏</a>
+          <a href="https://www.instagram.com/abqpride" target="_blank" rel="noopener" aria-label="Instagram">ig</a>
+          <a href="https://www.youtube.com/abqpride" target="_blank" rel="noopener" aria-label="YouTube">yt</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>PrideFest</h4>
+        <ul>
+          <li><button onclick="showPage('pridefest')">Event Info</button></li>
+          <li><button onclick="showPage('pridefest')">Parade Route</button></li>
+          <li><button onclick="showPage('pridefest')">Schedule</button></li>
+          <li><a href="${ev.ticket_url || '#'}" target="_blank" rel="noopener">Buy Tickets</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get Involved</h4>
+        <ul>
+          <li><button onclick="showPage('involved')">Volunteer</button></li>
+          <li><button onclick="showPage('involved')">Perform</button></li>
+          <li><button onclick="showPage('involved')">Vendor</button></li>
+          <li><button onclick="showPage('involved')">Sponsor</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Organization</h4>
+        <ul>
+          <li><button onclick="showPage('about')">About</button></li>
+          <li><button onclick="showPage('titleholders')">Titleholders</button></li>
+          <li><button onclick="showPage('news')">News</button></li>
+          <li><button onclick="showPage('resources')">Resources</button></li>
+          <li><a href="https://www.paypal.com/donate?hosted_button_id=66GPTGCUP9YKW" target="_blank" rel="noopener">Donate</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; ${ev.year || new Date().getFullYear()} Albuquerque Pride · All rights reserved</p>
+      <a href="#">Privacy Policy</a>
+    </div>`;
+
+  ['home','pridefest','involved','titleholders','about','news','resources'].forEach(id => {
+    const el = document.getElementById(`footer-${id}`);
+    if (el) el.innerHTML = footerHTML;
+  });
+
+  // ── Scroll observer ──────────────────────────────────────────
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+    window._fadeObserver = obs;
+  } else {
+    document.querySelectorAll('.fade-up').forEach(el => el.classList.add('visible'));
+  }
+}
+
+// ============================================================
+// PAGE ROUTER
+// ============================================================
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const page = document.getElementById('page-' + id);
+  if (page) {
+    page.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Re-observe fade-up elements in newly visible page
+    if (window._fadeObserver) {
+      setTimeout(() => {
+        page.querySelectorAll('.fade-up:not(.visible)').forEach(el => window._fadeObserver.observe(el));
+      }, 50);
+    } else {
+      page.querySelectorAll('.fade-up').forEach(el => el.classList.add('visible'));
+    }
+  }
+}
+
+// ============================================================
+// HAMBURGER
+// ============================================================
+
+const ham = document.getElementById('hamburger');
+const navEl = document.getElementById('navLinks');
+ham.addEventListener('click', () => { const open = navEl.classList.toggle('open'); ham.setAttribute('aria-expanded', open); });
+document.querySelectorAll('#navLinks a, #navLinks button').forEach(el => {
+  el.addEventListener('click', () => { navEl.classList.remove('open'); ham.setAttribute('aria-expanded', false); });
+});
+
+// ============================================================
+// INIT
+// ============================================================
+loadAll();
+</script>
+</body>
+</html>
