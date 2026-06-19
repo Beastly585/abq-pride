@@ -14,108 +14,505 @@
   "parade_end": "Central Ave & San Mateo Blvd NE",
   "host": "Vanessa Patricks",
   "headliners": [
-    { "name": "Shannel", "caption": "RuPaul's Drag Race & All Stars", "img": "" },
-    { "name": "Ada Vox", "caption": "American Idol & The Voice", "img": "" },
-    { "name": "Eureka", "caption": "RuPaul's Drag Race & All Stars", "img": "" },
-    { "name": "Spacee Kadett", "caption": "National Entertainer of the Year", "img": "" },
-    { "name": "Spikey Van Dykey", "caption": "Headliner", "img": "" },
-    { "name": "Dyna Divine", "caption": "Headliner", "img": "" },
-    { "name": "Jason Mimosa", "caption": "Headliner", "img": "" }
+    {
+      "name": "Shannel",
+      "caption": "RuPaul's Drag Race & All Stars",
+      "img": "img/headliners/shannel.jpg"
+    },
+    {
+      "name": "Ada Vox",
+      "caption": "American Idol & The Voice",
+      "img": "img/headliners/ada-vox.jpg"
+    },
+    {
+      "name": "Eureka",
+      "caption": "RuPaul's Drag Race & All Stars",
+      "img": "img/headliners/eureka.jpg"
+    },
+    {
+      "name": "Spacee Kadett",
+      "caption": "National Entertainer of the Year",
+      "img": "img/headliners/spacee-kadett.jpg"
+    },
+    {
+      "name": "Spikey Van Dykey",
+      "caption": "Headliner",
+      "img": "img/headliners/spikey-van-dykey.jpg"
+    },
+    {
+      "name": "Dyna Divine",
+      "caption": "Headliner",
+      "img": "img/headliners/dyna-divine.jpg"
+    },
+    {
+      "name": "Jason Mimosa",
+      "caption": "Headliner",
+      "img": "img/headliners/jason-mimosa.jpg"
+    }
   ],
   "performers": [
-    { "name": "DJ Domingo", "caption": "", "img": "" },
-    { "name": "ANT Singer", "caption": "", "img": "" },
-    { "name": "Viiizion Dance", "caption": "", "img": "" },
-    { "name": "Lilac Skye", "caption": "", "img": "" },
-    { "name": "Damien Dela Amor", "caption": "", "img": "" },
-    { "name": "Sarina Ochoa", "caption": "", "img": "" },
-    { "name": "Rikki Lee Diamond-Reddick", "caption": "", "img": "" },
-    { "name": "Shamus Gardai Phjourn", "caption": "", "img": "" },
-    { "name": "Victoria Vail", "caption": "", "img": "" },
-    { "name": "Dee Dee Van Carter", "caption": "", "img": "" },
-    { "name": "Ticia Crallie", "caption": "", "img": "" },
-    { "name": "Fuschia Rapsody", "caption": "", "img": "" },
-    { "name": "Ben Jammin", "caption": "", "img": "" },
-    { "name": "AJ Bump", "caption": "", "img": "" },
-    { "name": "Scarlet Eclipse", "caption": "", "img": "" },
-    { "name": "A Lili Mentill", "caption": "", "img": "" },
-    { "name": "Vivika D'Angelo Steele", "caption": "", "img": "" },
-    { "name": "Sybil", "caption": "", "img": "" },
-    { "name": "Reina Terror", "caption": "", "img": "" },
-    { "name": "Icy Danyel", "caption": "", "img": "" },
-    { "name": "Sir Moan", "caption": "", "img": "" },
-    { "name": "Katie Kardashian", "caption": "", "img": "" },
-    { "name": "Caine Rico Steele Stratton", "caption": "", "img": "" },
-    { "name": "Juni Beurre Amie", "caption": "", "img": "" },
-    { "name": "Callisto Nox", "caption": "", "img": "" },
-    { "name": "Missy Venture Faraday", "caption": "", "img": "" },
-    { "name": "Rusty Galore Nutz / Johnnie Ruin", "caption": "", "img": "" },
-    { "name": "Brianna Marie Rebel Moon", "caption": "", "img": "" },
-    { "name": "Teddy Michael", "caption": "Mr. New Mexico Pride 2026", "img": "" },
-    { "name": "Alebruja Del Monte", "caption": "", "img": "" },
-    { "name": "Phantom Nips Rebel", "caption": "", "img": "" },
-    { "name": "Goddess", "caption": "", "img": "" },
-    { "name": "Serena K Jones", "caption": "Miss New Mexico Pride 2026", "img": "" },
-    { "name": "Judas Prudance", "caption": "", "img": "" },
-    { "name": "Anastasia Moon", "caption": "", "img": "" },
-    { "name": "Auntique Deadly", "caption": "Mx. New Mexico Pride 2026", "img": "" },
-    { "name": "Ketzhia", "caption": "", "img": "" },
-    { "name": "Xik", "caption": "", "img": "" }
+    {
+      "name": "DJ Domingo",
+      "caption": "",
+      "img": ""
+    },
+    {
+      "name": "ANT Singer",
+      "caption": "",
+      "img": ""
+    },
+    {
+      "name": "Viiizion Dance",
+      "caption": "",
+      "img": ""
+    },
+    {
+      "name": "Lilac Skye",
+      "caption": "",
+      "img": ""
+    },
+    {
+      "name": "Damien Dela Amor",
+      "caption": "",
+      "img": ""
+    },
+    {
+      "name": "Sarina Ochoa",
+      "caption": "",
+      "img": ""
+    },
+    {
+      "name": "Rikki Lee Diamond-Reddick",
+      "caption": "",
+      "img": ""
+    },
+    {
+      "name": "Shamus Gardai Phjourn",
+      "caption": "",
+      "img": ""
+    },
+    {
+      "name": "Victoria Vail",
+      "caption": "",
+      "img": ""
+    },
+    {
+      "name": "Dee Dee Van Carter",
+      "caption": "",
+      "img": ""
+    },
+    {
+      "name": "Ticia Crallie",
+      "caption": "",
+      "img": ""
+    },
+    {
+      "name": "Fuschia Rapsody",
+      "caption": "",
+      "img": ""
+    },
+    {
+      "name": "Ben Jammin",
+      "caption": "",
+      "img": ""
+    },
+    {
+      "name": "AJ Bump",
+      "caption": "",
+      "img": ""
+    },
+    {
+      "name": "Scarlet Eclipse",
+      "caption": "",
+      "img": ""
+    },
+    {
+      "name": "A Lili Mentill",
+      "caption": "",
+      "img": ""
+    },
+    {
+      "name": "Vivika D'Angelo Steele",
+      "caption": "",
+      "img": ""
+    },
+    {
+      "name": "Sybil",
+      "caption": "",
+      "img": ""
+    },
+    {
+      "name": "Reina Terror",
+      "caption": "",
+      "img": ""
+    },
+    {
+      "name": "Icy Danyel",
+      "caption": "",
+      "img": ""
+    },
+    {
+      "name": "Sir Moan",
+      "caption": "",
+      "img": ""
+    },
+    {
+      "name": "Katie Kardashian",
+      "caption": "",
+      "img": ""
+    },
+    {
+      "name": "Caine Rico Steele Stratton",
+      "caption": "",
+      "img": ""
+    },
+    {
+      "name": "Juni Beurre Amie",
+      "caption": "",
+      "img": ""
+    },
+    {
+      "name": "Callisto Nox",
+      "caption": "",
+      "img": ""
+    },
+    {
+      "name": "Missy Venture Faraday",
+      "caption": "",
+      "img": ""
+    },
+    {
+      "name": "Rusty Galore Nutz / Johnnie Ruin",
+      "caption": "",
+      "img": ""
+    },
+    {
+      "name": "Brianna Marie Rebel Moon",
+      "caption": "",
+      "img": ""
+    },
+    {
+      "name": "Teddy Michael",
+      "caption": "Mr. New Mexico Pride 2026",
+      "img": ""
+    },
+    {
+      "name": "Alebruja Del Monte",
+      "caption": "",
+      "img": ""
+    },
+    {
+      "name": "Phantom Nips Rebel",
+      "caption": "",
+      "img": ""
+    },
+    {
+      "name": "Goddess",
+      "caption": "",
+      "img": ""
+    },
+    {
+      "name": "Serena K Jones",
+      "caption": "Miss New Mexico Pride 2026",
+      "img": ""
+    },
+    {
+      "name": "Judas Prudance",
+      "caption": "",
+      "img": ""
+    },
+    {
+      "name": "Anastasia Moon",
+      "caption": "",
+      "img": ""
+    },
+    {
+      "name": "Auntique Deadly",
+      "caption": "Mx. New Mexico Pride 2026",
+      "img": ""
+    },
+    {
+      "name": "Ketzhia",
+      "caption": "",
+      "img": ""
+    },
+    {
+      "name": "Xik",
+      "caption": "",
+      "img": ""
+    }
   ],
   "schedule": [
-    { "time": "1:30 PM", "act": "DJ Domingo", "note": "Opening DJ set" },
-    { "time": "3:00 PM", "act": "Shannel", "note": "Headliner" },
-    { "time": "3:05 PM", "act": "ANT Singer", "note": "" },
-    { "time": "3:10 PM", "act": "Viiizion Dance", "note": "" },
-    { "time": "3:15 PM", "act": "Lilac Skye", "note": "" },
-    { "time": "3:20 PM", "act": "Damien Dela Amor", "note": "" },
-    { "time": "3:25 PM", "act": "Spacee Kadett", "note": "Headliner" },
-    { "time": "3:30 PM", "act": "Sarina Ochoa", "note": "" },
-    { "time": "3:35 PM", "act": "Rikki Lee Diamond-Reddick", "note": "" },
-    { "time": "3:40 PM", "act": "Shannel", "note": "Headliner" },
-    { "time": "3:45 PM", "act": "Shamus Gardai Phjourn", "note": "" },
-    { "time": "3:50 PM", "act": "Victoria Vail", "note": "" },
-    { "time": "3:55 PM", "act": "Promos & Trophies", "note": "" },
-    { "time": "4:05 PM", "act": "Spikey Van Dykey", "note": "Headliner" },
-    { "time": "4:10 PM", "act": "Dee Dee Van Carter", "note": "" },
-    { "time": "4:15 PM", "act": "Ticia Crallie", "note": "" },
-    { "time": "4:20 PM", "act": "Fuschia Rapsody", "note": "" },
-    { "time": "4:25 PM", "act": "Ben Jammin", "note": "" },
-    { "time": "4:30 PM", "act": "Jason Mimosa", "note": "Headliner" },
-    { "time": "4:35 PM", "act": "AJ Bump", "note": "" },
-    { "time": "4:40 PM", "act": "Scarlet Eclipse", "note": "" },
-    { "time": "4:45 PM", "act": "Promos and DJ Break", "note": "" },
-    { "time": "5:20 PM", "act": "Ada Vox", "note": "Headliner" },
-    { "time": "5:25 PM", "act": "A Lili Mentill", "note": "" },
-    { "time": "5:30 PM", "act": "Vivika D'Angelo Steele", "note": "" },
-    { "time": "5:35 PM", "act": "Sybil", "note": "" },
-    { "time": "5:40 PM", "act": "Reina Terror", "note": "" },
-    { "time": "5:45 PM", "act": "Eureka", "note": "Headliner" },
-    { "time": "5:50 PM", "act": "Icy Danyel", "note": "" },
-    { "time": "5:55 PM", "act": "Sir Moan", "note": "" },
-    { "time": "6:00 PM", "act": "Katie Kardashian", "note": "" },
-    { "time": "6:05 PM", "act": "Caine Rico Steele Stratton", "note": "" },
-    { "time": "6:10 PM", "act": "Promos DJ set", "note": "" },
-    { "time": "6:25 PM", "act": "Spacee Kadet", "note": "Headliner" },
-    { "time": "6:30 PM", "act": "Juni Beurre Amie", "note": "" },
-    { "time": "6:35 PM", "act": "Callisto Nox", "note": "" },
-    { "time": "6:40 PM", "act": "Missy Venture Faraday", "note": "" },
-    { "time": "6:45 PM", "act": "Rusty Galore Nutz / Johnnie Ruin", "note": "" },
-    { "time": "6:50 PM", "act": "Brianna Marie Rebel Moon", "note": "" },
-    { "time": "6:55 PM", "act": "Teddy Michael", "note": "Mr. NM Pride 2026" },
-    { "time": "7:00 PM", "act": "Spikey Van Dykey", "note": "Headliner" },
-    { "time": "7:05 PM", "act": "Alebruja Del Monte", "note": "" },
-    { "time": "7:10 PM", "act": "Phantom Nips Rebel", "note": "" },
-    { "time": "7:15 PM", "act": "Goddess", "note": "" },
-    { "time": "7:20 PM", "act": "Serena K Jones", "note": "Miss NM Pride 2026" },
-    { "time": "7:25 PM", "act": "Dyna Divine", "note": "Headliner" },
-    { "time": "7:30 PM", "act": "Judas Prudance", "note": "" },
-    { "time": "7:35 PM", "act": "Anastasia Moon", "note": "" },
-    { "time": "7:40 PM", "act": "Promos", "note": "" },
-    { "time": "7:45 PM", "act": "Auntique Deadly", "note": "Mx. NM Pride 2026" },
-    { "time": "7:50 PM", "act": "Ketzhia", "note": "" },
-    { "time": "7:55 PM", "act": "Xik", "note": "" },
-    { "time": "8:00 PM", "act": "Eureka", "note": "Headliner" },
-    { "time": "8:05 PM", "act": "DJ set and closing remarks", "note": "" }
-  ]
+    {
+      "time": "1:30 PM",
+      "act": "DJ Domingo",
+      "note": "Opening DJ set"
+    },
+    {
+      "time": "3:00 PM",
+      "act": "Shannel",
+      "note": "Headliner"
+    },
+    {
+      "time": "3:05 PM",
+      "act": "ANT Singer",
+      "note": ""
+    },
+    {
+      "time": "3:10 PM",
+      "act": "Viiizion Dance",
+      "note": ""
+    },
+    {
+      "time": "3:15 PM",
+      "act": "Lilac Skye",
+      "note": ""
+    },
+    {
+      "time": "3:20 PM",
+      "act": "Damien Dela Amor",
+      "note": ""
+    },
+    {
+      "time": "3:25 PM",
+      "act": "Spacee Kadett",
+      "note": "Headliner"
+    },
+    {
+      "time": "3:30 PM",
+      "act": "Sarina Ochoa",
+      "note": ""
+    },
+    {
+      "time": "3:35 PM",
+      "act": "Rikki Lee Diamond-Reddick",
+      "note": ""
+    },
+    {
+      "time": "3:40 PM",
+      "act": "Shannel",
+      "note": "Headliner"
+    },
+    {
+      "time": "3:45 PM",
+      "act": "Shamus Gardai Phjourn",
+      "note": ""
+    },
+    {
+      "time": "3:50 PM",
+      "act": "Victoria Vail",
+      "note": ""
+    },
+    {
+      "time": "3:55 PM",
+      "act": "Promos & Trophies",
+      "note": ""
+    },
+    {
+      "time": "4:05 PM",
+      "act": "Spikey Van Dykey",
+      "note": "Headliner"
+    },
+    {
+      "time": "4:10 PM",
+      "act": "Dee Dee Van Carter",
+      "note": ""
+    },
+    {
+      "time": "4:15 PM",
+      "act": "Ticia Crallie",
+      "note": ""
+    },
+    {
+      "time": "4:20 PM",
+      "act": "Fuschia Rapsody",
+      "note": ""
+    },
+    {
+      "time": "4:25 PM",
+      "act": "Ben Jammin",
+      "note": ""
+    },
+    {
+      "time": "4:30 PM",
+      "act": "Jason Mimosa",
+      "note": "Headliner"
+    },
+    {
+      "time": "4:35 PM",
+      "act": "AJ Bump",
+      "note": ""
+    },
+    {
+      "time": "4:40 PM",
+      "act": "Scarlet Eclipse",
+      "note": ""
+    },
+    {
+      "time": "4:45 PM",
+      "act": "Promos and DJ Break",
+      "note": ""
+    },
+    {
+      "time": "5:20 PM",
+      "act": "Ada Vox",
+      "note": "Headliner"
+    },
+    {
+      "time": "5:25 PM",
+      "act": "A Lili Mentill",
+      "note": ""
+    },
+    {
+      "time": "5:30 PM",
+      "act": "Vivika D'Angelo Steele",
+      "note": ""
+    },
+    {
+      "time": "5:35 PM",
+      "act": "Sybil",
+      "note": ""
+    },
+    {
+      "time": "5:40 PM",
+      "act": "Reina Terror",
+      "note": ""
+    },
+    {
+      "time": "5:45 PM",
+      "act": "Eureka",
+      "note": "Headliner"
+    },
+    {
+      "time": "5:50 PM",
+      "act": "Icy Danyel",
+      "note": ""
+    },
+    {
+      "time": "5:55 PM",
+      "act": "Sir Moan",
+      "note": ""
+    },
+    {
+      "time": "6:00 PM",
+      "act": "Katie Kardashian",
+      "note": ""
+    },
+    {
+      "time": "6:05 PM",
+      "act": "Caine Rico Steele Stratton",
+      "note": ""
+    },
+    {
+      "time": "6:10 PM",
+      "act": "Promos DJ set",
+      "note": ""
+    },
+    {
+      "time": "6:25 PM",
+      "act": "Spacee Kadet",
+      "note": "Headliner"
+    },
+    {
+      "time": "6:30 PM",
+      "act": "Juni Beurre Amie",
+      "note": ""
+    },
+    {
+      "time": "6:35 PM",
+      "act": "Callisto Nox",
+      "note": ""
+    },
+    {
+      "time": "6:40 PM",
+      "act": "Missy Venture Faraday",
+      "note": ""
+    },
+    {
+      "time": "6:45 PM",
+      "act": "Rusty Galore Nutz / Johnnie Ruin",
+      "note": ""
+    },
+    {
+      "time": "6:50 PM",
+      "act": "Brianna Marie Rebel Moon",
+      "note": ""
+    },
+    {
+      "time": "6:55 PM",
+      "act": "Teddy Michael",
+      "note": "Mr. NM Pride 2026"
+    },
+    {
+      "time": "7:00 PM",
+      "act": "Spikey Van Dykey",
+      "note": "Headliner"
+    },
+    {
+      "time": "7:05 PM",
+      "act": "Alebruja Del Monte",
+      "note": ""
+    },
+    {
+      "time": "7:10 PM",
+      "act": "Phantom Nips Rebel",
+      "note": ""
+    },
+    {
+      "time": "7:15 PM",
+      "act": "Goddess",
+      "note": ""
+    },
+    {
+      "time": "7:20 PM",
+      "act": "Serena K Jones",
+      "note": "Miss NM Pride 2026"
+    },
+    {
+      "time": "7:25 PM",
+      "act": "Dyna Divine",
+      "note": "Headliner"
+    },
+    {
+      "time": "7:30 PM",
+      "act": "Judas Prudance",
+      "note": ""
+    },
+    {
+      "time": "7:35 PM",
+      "act": "Anastasia Moon",
+      "note": ""
+    },
+    {
+      "time": "7:40 PM",
+      "act": "Promos",
+      "note": ""
+    },
+    {
+      "time": "7:45 PM",
+      "act": "Auntique Deadly",
+      "note": "Mx. NM Pride 2026"
+    },
+    {
+      "time": "7:50 PM",
+      "act": "Ketzhia",
+      "note": ""
+    },
+    {
+      "time": "7:55 PM",
+      "act": "Xik",
+      "note": ""
+    },
+    {
+      "time": "8:00 PM",
+      "act": "Eureka",
+      "note": "Headliner"
+    },
+    {
+      "time": "8:05 PM",
+      "act": "DJ set and closing remarks",
+      "note": ""
+    }
+  ],
+  "host_img": "img/headliners/host.jpg"
 }

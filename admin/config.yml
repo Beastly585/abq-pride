@@ -15,7 +15,9 @@ collections:
         file: data/event.json
         fields:
           - { label: Year, name: year, widget: number }
-          - { label: Theme, name: theme, widget: string }
+          - { label: Event Title, name: title, widget: string, hint: "e.g. Albuquerque PrideFest 2026" }
+          - { label: Theme, name: theme, widget: string, hint: "e.g. Unity" }
+          - { label: Theme Quote, name: theme_quote, widget: string }
           - { label: Date (display), name: date_display, widget: string, hint: "e.g. June 13, 2026" }
           - { label: Parade Start Time, name: parade_time, widget: string, hint: "e.g. 10:00 AM" }
           - { label: Festival Open Time, name: fest_open, widget: string, hint: "e.g. 1:30 PM" }
@@ -23,30 +25,25 @@ collections:
           - { label: Festival Location, name: location, widget: string }
           - { label: Festival Address, name: address, widget: string }
           - { label: Ticket URL, name: ticket_url, widget: string }
-          - { label: Theme Quote, name: theme_quote, widget: string }
           - { label: Parade Start Intersection, name: parade_start, widget: string }
           - { label: Parade End Intersection, name: parade_end, widget: string }
-
-  - name: performers
-    label: "Performers & Headliners"
-    files:
-      - name: performers
-        label: Performers
-        file: data/performers.json
-        fields:
-          - label: Host
-            name: host
-            widget: string
-          - label: Performers
+          - { label: Host Name, name: host, widget: string }
+          - { label: Host Photo, name: host_img, widget: image, required: false, hint: "Drop in img/headliners/host.jpg or upload here" }
+          - label: Headliners
+            name: headliners
+            widget: list
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Caption, name: caption, widget: string, hint: "e.g. RuPaul's Drag Race, Showgirl, Drag King" }
+              - { label: Photo, name: img, widget: image, required: false }
+          - label: Additional Performers
             name: performers
             widget: list
             fields:
               - { label: Name, name: name, widget: string }
-              - { label: Note, name: note, widget: string, hint: "e.g. RuPaul's Drag Race" }
-              - label: Headliner
-                name: headliner
-                widget: boolean
-                default: false
+              - { label: Caption, name: caption, widget: string }
+              - { label: Photo, name: img, widget: image, required: false }
+
 
   - name: news
     label: "News & Announcements"
