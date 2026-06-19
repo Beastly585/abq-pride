@@ -4,87 +4,138 @@
       "title": "Mr. New Mexico Pride 2026",
       "name": "Teddy Michael",
       "year": 2026,
-      "photo": "",
+      "photo": "img/titleholders/mr-2026.jpg",
       "bio": ""
     },
     {
       "title": "Miss New Mexico Pride 2026",
       "name": "Serena K Jones",
       "year": 2026,
-      "photo": "",
+      "photo": "img/titleholders/miss-2026.jpg",
       "bio": ""
     },
     {
       "title": "Mx. New Mexico Pride 2026",
       "name": "Antique Deadly",
       "year": 2026,
-      "photo": "",
+      "photo": "img/titleholders/mx-2026.jpg",
       "bio": ""
     },
     {
       "title": "Mr. New Mexico Pride Youth 2026",
       "name": "Cain Rico Stratton Steel",
       "year": 2026,
-      "photo": "",
+      "photo": "img/titleholders/mr-youth-2026.jpg",
       "bio": ""
     },
     {
       "title": "Miss New Mexico Pride Youth 2026",
       "name": "Lillac Skye",
       "year": 2026,
-      "photo": "",
+      "photo": "img/titleholders/miss-youth-2026.jpg",
       "bio": ""
     },
     {
       "title": "Mx. New Mexico Pride Youth 2026",
       "name": "Scarlett Eclipse",
       "year": 2026,
-      "photo": "",
+      "photo": "img/titleholders/mx-youth-2026.jpg",
       "bio": ""
     }
   ],
   "archive": [
     {
       "year": 2025,
-      "mr": "Cairo Jones Steel",
-      "miss": "",
-      "mx": "JimmyLee Lucero"
+      "entries": [
+        { "title": "Mr. New Mexico Pride", "name": "Cairo Jones Steel", "photo": "img/titleholders/archive/mr-2025.jpg" },
+        { "title": "Mx. New Mexico Pride", "name": "JimmyLee Lucero", "photo": "img/titleholders/archive/mx-2025.jpg" }
+      ]
     },
     {
       "year": 2023,
-      "mr": "Leonidas Rico Steel",
-      "miss": "Sativa Rico Stratton",
-      "mx": "Katie K. Bouvier"
+      "entries": [
+        { "title": "Mr. New Mexico Pride", "name": "Leonidas Rico Steel", "photo": "https://www.abqpride.com/wp-content/uploads/2024/01/1.png" },
+        { "title": "Miss New Mexico Pride", "name": "Sativa Rico Stratton", "photo": "https://www.abqpride.com/wp-content/uploads/2024/01/2.png" },
+        { "title": "Mx. New Mexico Pride", "name": "Katie K. Bouvier", "photo": "https://www.abqpride.com/wp-content/uploads/2024/01/3.png" }
+      ]
     },
     {
       "year": 2022,
-      "mr": "Seph Michele Alan (Relinquished)",
-      "miss": "Tomahawk Martini",
-      "mx": "Lola La Bruja"
+      "entries": [
+        { "title": "Mr. New Mexico Pride (Relinquished)", "name": "Seph Michele Alan", "photo": "https://www.abqpride.com/wp-content/uploads/2022/04/Seph-Website-683x1024.jpg" },
+        { "title": "Miss New Mexico Pride", "name": "Tomahawk Martini", "photo": "https://www.abqpride.com/wp-content/uploads/2022/04/Tomahawk-Website-683x1024.jpg" },
+        { "title": "Mx. New Mexico Pride", "name": "Lola La Bruja", "photo": "https://www.abqpride.com/wp-content/uploads/2022/04/Lola-Website-683x1024.jpg" }
+      ]
     },
     {
       "year": 2021,
-      "mr": "Trey C. Michaels",
-      "miss": "Seliah DeLeon",
-      "mx": ""
+      "entries": [
+        { "title": "Mr. New Mexico Pride", "name": "Trey C. Michaels", "photo": "https://www.abqpride.com/wp-content/uploads/2021/10/IMG_9455-1024x682.jpg" },
+        { "title": "Miss New Mexico Pride", "name": "Seliah DeLeon", "photo": "https://www.abqpride.com/wp-content/uploads/2021/10/IMG_9453-683x1024.jpg" }
+      ]
     },
     {
       "year": 2020,
-      "mr": "Goliath Steel",
-      "miss": "Seliah DeLeon",
-      "mx": ""
+      "entries": [
+        { "title": "Mr. New Mexico Pride", "name": "Goliath Steel", "photo": "https://www.abqpride.com/wp-content/uploads/2021/10/Goaltih--680x1024.jpg" },
+        { "title": "Miss New Mexico Pride", "name": "Seliah DeLeon", "photo": "https://www.abqpride.com/wp-content/uploads/2021/10/147278060_10218365079974588_7004430546375132892_n-1.jpg" }
+      ]
     },
     {
       "year": 2019,
-      "mr": "Roman Phallistine D. Cox (Relinquished)",
-      "miss": "",
-      "mx": "Frida Steel Roxxx"
+      "entries": [
+        { "title": "Mr. New Mexico Pride (Relinquished)", "name": "Roman Phallistine D. Cox", "photo": "https://www.abqpride.com/wp-content/uploads/2021/10/Roman-.png" },
+        { "title": "Mx. New Mexico Pride", "name": "Frida Steel Roxxx", "photo": "https://www.abqpride.com/wp-content/uploads/2021/10/Frida-updated-.png" }
+      ]
     },
     {
       "year": 2018,
-      "mr": "Topher Daniels",
-      "miss": "Felicia Roxx Starr Faraday",
-      "mx": ""
+      "entries": [
+        { "title": "Mr. New Mexico Pride", "name": "Topher Daniels", "photo": "https://www.abqpride.com/wp-content/uploads/2021/10/Topher-.png" },
+        { "title": "Miss New Mexico Pride", "name": "Felicia Roxx Starr Faraday", "photo": "https://www.abqpride.com/wp-content/uploads/2021/10/Felisha-.png" },
+        { "title": "Miss New Mexico Pride Youth", "name": "CeCe Knight Jones", "photo": "https://www.abqpride.com/wp-content/uploads/2021/10/cece.png" },
+        { "title": "Mr. New Mexico Pride Youth (Title Removed)", "name": "", "photo": "" }
+      ]
+    },
+    {
+      "year": 2017,
+      "entries": [
+        { "title": "Mr. New Mexico Pride", "name": "Armani Daniels", "photo": "https://www.abqpride.com/wp-content/uploads/2021/10/16835769_10154573500214858_7470079485201139843_o.jpg" },
+        { "title": "Mr. New Mexico Pride Youth (Resigned)", "name": "TJ Martinez", "photo": "https://www.abqpride.com/wp-content/uploads/2021/10/tj1.png" },
+        { "title": "Miss New Mexico Pride", "name": "Seliah DeLeon", "photo": "https://www.abqpride.com/wp-content/uploads/2021/10/34594916_10212042255467927_2740733195535253504_n-683x1024.jpg" },
+        { "title": "Miss New Mexico Pride Youth", "name": "Narcisca Vanity", "photo": "https://www.abqpride.com/wp-content/uploads/2021/10/Narsica1.png" }
+      ]
+    },
+    {
+      "year": 2016,
+      "entries": [
+        { "title": "Mr. New Mexico Pride", "name": "Tre Brewbaker", "photo": "https://www.abqpride.com/wp-content/uploads/2021/10/12289519_1079995322035180_385133408867459225_n.jpg" },
+        { "title": "Miss New Mexico Pride", "name": "Lady Shug", "photo": "https://www.abqpride.com/wp-content/uploads/2021/10/15025616_355050091510667_1432332150804851108_o-1024x1024.jpg" },
+        { "title": "Miss New Mexico Pride Youth", "name": "Cherri Heartattack", "photo": "https://www.abqpride.com/wp-content/uploads/2023/03/received_1629010367538187.jpeg" }
+      ]
+    },
+    {
+      "year": 2015,
+      "entries": [
+        { "title": "Mr. New Mexico Pride", "name": "Tyrese T. Stratton", "photo": "https://www.abqpride.com/wp-content/uploads/2023/02/received_411576984470882.jpeg" },
+        { "title": "Miss New Mexico Pride", "name": "Lady Hawk", "photo": "https://www.abqpride.com/wp-content/uploads/2021/10/1900756_942043762497004_8574051484304666784_o-683x1024.jpg" },
+        { "title": "Miss New Mexico Pride Youth", "name": "Loris Volkle (formerly Serket Vane)", "photo": "https://www.abqpride.com/wp-content/uploads/2021/10/190563914_10158109022632694_8141378769983514970_n-1024x937.jpg" }
+      ]
+    },
+    {
+      "year": 2014,
+      "entries": [
+        { "title": "Mr. New Mexico Pride", "name": "Damian DeLa Amor", "photo": "https://www.abqpride.com/wp-content/uploads/2022/03/67242.jpeg" },
+        { "title": "Miss New Mexico Pride", "name": "Jacquesan T. Stratton", "photo": "https://www.abqpride.com/wp-content/uploads/2022/03/Jacquesan-T.-Stratton-1024x1022.jpg" },
+        { "title": "Miss New Mexico Pride Youth", "name": "Denali A'Dare", "photo": "https://www.abqpride.com/wp-content/uploads/2023/03/Denali-ADare.jpg" }
+      ]
+    },
+    {
+      "year": 2013,
+      "entries": [
+        { "title": "Mr. New Mexico Pride", "name": "Ricardo Cruz", "photo": "https://www.abqpride.com/wp-content/uploads/2023/03/Ricardo-Cruz.jpg" },
+        { "title": "Miss New Mexico Pride", "name": "Aleah Rico", "photo": "https://www.abqpride.com/wp-content/uploads/2022/03/Aleah-Rico-09.jpg" }
+      ]
     }
   ]
 }
