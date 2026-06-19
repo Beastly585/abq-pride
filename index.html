@@ -927,38 +927,40 @@ function closeNewsModal() {
   document.body.style.overflow = '';
 }
 
-document.getElementById('newsModalClose').addEventListener('click', closeNewsModal);
-document.getElementById('newsModalOverlay').addEventListener('click', function(e) {
+const _closeBtn = document.getElementById('newsModalClose');
+const _overlay = document.getElementById('newsModalOverlay');
+if (_closeBtn) _closeBtn.addEventListener('click', closeNewsModal);
+if (_overlay) _overlay.addEventListener('click', function(e) {
   if (e.target === this) closeNewsModal();
 });
 document.addEventListener('keydown', function(e) {
   if (e.key === 'Escape') closeNewsModal();
 });
 
-async function loadAll() {
+async function safeFetch(url) {
   try {
-    const [event, titleholders, board, sponsors] = await Promise.all([
-      fetch('./data/event.json').then(r => r.json()),
-      fetch('./data/titleholders.json').then(r => r.json()),
-      fetch('./data/board.json').then(r => r.json()),
-      fetch('./data/sponsors.json').then(r => r.json()),
-    ]);
-    DATA.event = event;
-    DATA.titleholders = titleholders;
-    DATA.board = board;
-    DATA.sponsors = sponsors;
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(r.status + ' ' + url);
+    return await r.json();
   } catch(e) {
-    console.warn('Data load error:', e);
+    console.warn('Fetch failed:', e.message);
+    return null;
   }
+}
 
-  // Load news (markdown files with frontmatter)
-  try {
-    // In production these would be pre-built to a news-index.json by Netlify build
-    // For the demo, we parse the static files directly
-    DATA.news = await loadNews();
-  } catch(e) {
-    DATA.news = [];
-  }
+async function loadAll() {
+  const [event, titleholders, board, sponsors] = await Promise.all([
+    safeFetch('./data/event.json'),
+    safeFetch('./data/titleholders.json'),
+    safeFetch('./data/board.json'),
+    safeFetch('./data/sponsors.json'),
+  ]);
+  DATA.event        = event        || {};
+  DATA.titleholders = titleholders || { current: [], archive: [] };
+  DATA.board        = board        || { members: [] };
+  DATA.sponsors     = sponsors     || { sponsors: [] };
+
+  try { DATA.news = await loadNews(); } catch(e) { DATA.news = []; }
 
   renderAll();
 }
